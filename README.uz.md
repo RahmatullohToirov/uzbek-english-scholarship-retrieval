@@ -14,7 +14,7 @@ Oʻzbek tilida berilgan savolga ingliz tilidagi stipendiya tavsiflaridan mos jav
 
 [Masofaviy taʼlim haqidagi savolda](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q06/uz/en+uz/0) inglizcha tavsif birinchi kelganda E5 modelida ETH Zurich birinchi oʻringa chiqdi. Oʻzbekcha tavsif oldinga oʻtkazilganda esa noutbuk va internet uchun yordam beradigan Edinburg dasturi birinchi oʻringa chiqdi.
 
-Lotin yozuvidagi 96 ta oʻzbekcha savoldan 16 tasida tavsiflar tartibi oʻzgarganda birinchi natija ham oʻzgardi. Ikkala tartibda hisoblangan ballarning oʻrtachasidan foydalanilganda E5 uchun nDCG@10 koʻrsatkichi 0,865 boʻldi. Faqat oʻzbekcha tavsiflar bilan bu koʻrsatkich 0,826 edi. [Tajriba usuli](experiments/bilingual.md) va [toʻliq natijalar](experiments/bilingual/summary.md) bilan tanishing.
+Lotin yozuvidagi 96 ta oʻzbekcha savoldan 16 tasida tavsiflar tartibi oʻzgarganda birinchi natija ham oʻzgardi. Ikkala tartibda hisoblangan ballarning oʻrtachasidan foydalanilganda E5 uchun nDCG@10 koʻrsatkichi 0,865 boʻldi. Faqat oʻzbekcha tavsiflar bilan bu koʻrsatkich 0,826 edi. [Ikkinchi kompyuterda](experiments/stability.md) shu 16 ta savolning 15 tasida natija yana oʻzgardi. [Tajriba usuli](experiments/bilingual.md) va [toʻliq natijalar](experiments/bilingual/summary.md) bilan tanishing.
 
 ## Yozuvni oʻzgartirsak, natija qanday boʻladi?
 

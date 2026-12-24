@@ -38,6 +38,12 @@ The four query forms share 96 intent IDs. Each run uses exactly one form. A prog
 
 The full table includes unfavorable and ambiguous results. The comparisons share questions, have no multiplicity correction and use provisional labels. The intervals vary the question mix and hold the corpus fixed. They do not measure variation across providers, hardware or independent reviewers. Small changes in the [CPU environment](README.md) can also change rankings. The experiment describes this model and this pilot. It cannot identify a general language preference or separate the effects of model architecture and quantization.
 
+## What replicated on Ubuntu?
+
+The [Ubuntu inference job](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/runs/51598197266) ran the same [code and data](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/commit/ac27583fb44525012b15716e4d5ac0c68e5bb0bd) as the Apple silicon reference. Each environment reproduced its earlier single-language scores. The [paired comparison](stability.md) lists the intent IDs for which the order effect appeared on only one machine.
+
+With Uzbek Latin questions, **15 intents changed on both machines**. Q06 was one of them. Q71 changed on the Mac alone. On Ubuntu, Gates Cambridge ranked first in both orders. After averaging the two scores, the machines agreed on the first result for 94 of 96 questions. The difference from Uzbek alone was +0.039 on the Mac and +0.033 on Ubuntu.
+
 ## Reproduce or extend
 
 The [saved E5 matrix](bilingual/e5.tsv) contains four passage views for every query form. Each row binds the model revision to a digest of the underlying pilot, script variants and actual indexed strings. The two combination methods are recomputed from these scores. The demo build checks every overlapping score against the earlier single-language runs.
@@ -45,6 +51,8 @@ The [saved E5 matrix](bilingual/e5.tsv) contains four passage views for every qu
 ```bash
 python3 -m benchmark.bilingual --replay experiments/bilingual/e5.tsv --output reproduced/bilingual
 diff -ru experiments/bilingual reproduced/bilingual
+python3 -m benchmark.bilingual --replay experiments/bilingual-ubuntu.tsv --output reproduced/ubuntu
+python3 -m benchmark.stability
 python3 -m benchmark search --corpus en+uz --latinize "Оксфордда қисман бандлик асосида магистратура"
 ```
 

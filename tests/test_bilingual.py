@@ -22,6 +22,8 @@ from benchmark.bilingual import (
 from benchmark.data import DATA, load
 from benchmark.experiment import DENSE, load_e5
 from benchmark.metrics import score_groups
+from benchmark.orthography import script_data
+from benchmark.stability import audit
 
 
 class CombinationTest(unittest.TestCase):
@@ -71,6 +73,28 @@ class CombinationTest(unittest.TestCase):
 
 
 class BilingualTest(unittest.TestCase):
+    def test_ubuntu_controls_and_order_changes(self):
+        root = DATA.parent / "experiments"
+        data = bilingual_data()
+        ubuntu = load_e5(root / "bilingual-ubuntu.tsv", data)
+        for source, subset in [
+            ("e5-ubuntu.tsv", load()),
+            ("scripts-ubuntu.tsv", script_data(load())),
+        ]:
+            control = load_e5(root / source, subset)
+            for key, values in control.items():
+                self.assertEqual(ubuntu[key], values)
+
+        changed, first, _ = audit(data, ubuntu, "uz")
+        expected = {
+            key
+            for key in data.queries
+            if score_groups(ubuntu["uz", JOINED, key])[0]
+            != score_groups(ubuntu["uz", REVERSE, key])[0]
+        }
+        self.assertEqual(changed, expected)
+        self.assertEqual(first.keys(), data.queries.keys())
+
     def test_full_rankings_without_judgments(self):
         data = bilingual_data()
         path = DATA.parent / "experiments/bilingual/e5.tsv"

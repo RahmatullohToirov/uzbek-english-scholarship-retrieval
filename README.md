@@ -25,7 +25,7 @@ For the [online study question](https://rahmatullohtoirov.github.io/uzbek-englis
 
 ![Change in the first E5 result after reversing the two languages in every passage](experiments/bilingual/order.svg)
 
-For **16 of 96 Uzbek Latin questions**, reversing the summaries changed E5’s first result. Six of those changes affected whether the first program was relevant. Averaging the scores from both orders gave **0.865 nDCG@10**, compared with **0.826** using only Uzbek summaries. These methods use different amounts of document text. [Compare the methods](experiments/bilingual.md) or [inspect every result](experiments/bilingual/summary.md).
+For **16 of 96 Uzbek Latin questions**, reversing the summaries changed E5’s first result. Six of those changes affected whether the first program was relevant. [A second CPU run](experiments/stability.md) reproduced 15 of the 16 reversals and found another five. Averaging the scores from both orders gave **0.865 nDCG@10**, compared with **0.826** using only Uzbek summaries. These methods use different amounts of document text. [Compare the methods](experiments/bilingual.md) or [inspect every result](experiments/bilingual/summary.md).
 
 ## What if the student types in Cyrillic?
 
@@ -56,6 +56,7 @@ cd uzbek-english-scholarship-retrieval
 python3 -m benchmark evaluate --replay results/e5.tsv --output reproduced
 python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
 python3 -m benchmark.bilingual --replay experiments/bilingual/e5.tsv --output reproduced/bilingual
+python3 -m benchmark.stability
 python3 -m benchmark.growth
 python3 -m unittest discover -s tests -v
 ```
