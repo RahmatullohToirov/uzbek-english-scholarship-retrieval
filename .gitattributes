@@ -2,3 +2,4 @@
 docs/demo-data.js linguist-generated=true
 experiments/scripts/*.tsv linguist-generated=true
 results/*.tsv linguist-generated=true
+experiments/*.tsv linguist-generated=true

@@ -7,3 +7,6 @@ __pycache__/
 .ruff_cache/
 fresh/
 reproduced/
+
+# Local review packets and private responses
+.reviews/

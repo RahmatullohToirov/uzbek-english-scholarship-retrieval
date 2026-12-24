@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Uzbek–English relevance review</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;background:#f6f7fa;color:#18233a;margin:24px auto;width:min(94%,950px)}
+header,nav,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav{justify-content:space-between}
+h1{font-size:24px;letter-spacing:-.04em;margin:0}
+section{margin:18px 0;padding:16px 22px;background:white;border-radius:12px;border:1px solid #d9dfeb}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#304ea9;margin:0}
+p{margin:11px 0}
+progress{width:100%;accent-color:#2347c8}
+button,label{padding:12px 17px;background:white;color:inherit;font:inherit;border:1px solid #ccd4e6;cursor:pointer;border-radius:8px}
+button:hover,label:hover,button:focus-visible{border-color:blue}
+button[aria-pressed=true],#save{background:#2347c8;color:white}
+button:disabled{opacity:.5}
+.choices button{flex:1 1 130px}
+small{display:block;margin:16px 0;color:#4d5d73}
+label:focus-within{outline:2px solid #2347c8}
+input{position:absolute;width:1px;opacity:0}
+#q{background:#eaf0ff}
+</style>
+<header><h1>Uzbek–English relevance review</h1><strong id="count"></strong></header>
+<progress id="progress"></progress>
+<p>Does the summary support every key condition in the question? Judge the supplied text only. Consider both languages. Mark “Unsure” if translations disagree, a condition is ambiguous or you cannot judge the pair.</p>
+<p lang="uz">Tavsifda savoldagi barcha muhim shartlar tasdiqlanganmi? Faqat berilgan matnlarga tayaning. Tarjimalar mos kelmasa yoki qaror qilish qiyin boʻlsa, “Unsure” tugmasini bosing.</p>
+<section id="q"><h2>Question · Savol</h2><p id="en"></p><p id="uz" lang="uz"></p><p id="cy" lang="uz-Cyrl"></p></section>
+<section><h2>Summary · Tavsif</h2><p id="de"></p><p id="du" lang="uz"></p></section>
+<div class="choices">
+<button data-key="1">1 · Yes / Ha</button><button data-key="0">0 · No / Yoʻq</button><button data-key="?">? · Unsure</button>
+</div>
+<small>Choose a judgment to advance. Use Previous to revise. Download before closing, even for a partial review. To continue later, load that file here. Responses stay on your device.</small>
+<nav>
+<button id="prev">← Previous</button><span id="step"></span><button id="next">Next →</button>
+<label>Load answers<input type="file" accept=".json" id="open"></label><button id="save">Download answers</button>
+</nav>
+<p id="message" role="status"></p>
+<script>
+"use strict";
+const items = /*PACKET*/;
+const get = id => document.getElementById(id);
+const choices = document.querySelectorAll("[data-key]");
+let position = 0, answers = new Map(), dirty = false;
+
+function show() {
+  const item = items[position];
+  [get("en").textContent,get("uz").textContent,get("cy").textContent] = item.question;
+  [get("de").textContent,get("du").textContent] = item.document;
+  get("count").textContent = answers.size + " of " + items.length + " answered";
+  get("step").textContent = (position+1) + " / " + items.length;
+  get("progress").max = items.length;
+  get("progress").value = answers.size;
+  get("prev").disabled = position === 0;
+  get("next").disabled = position === items.length-1;
+  choices.forEach(btn => btn.setAttribute("aria-pressed", answers.get(item.key) === btn.dataset.key));
+  get("message").textContent = answers.size === items.length ? "Complete. Download your answers before closing." : "";
+}
+function answer(value) {
+  answers.set(items[position].key, value);
+  dirty = true;
+  if (position < items.length-1) position++;
+  else if (answers.size < items.length) position = items.findIndex(x => !answers.has(x.key));
+  show();
+}
+choices.forEach(button => button.onclick = () => answer(button.dataset.key));
+get("prev").onclick = () => { position--; show(); };
+get("next").onclick = () => { position++; show(); };
+get("save").onclick = () => {
+  const a = document.createElement("a");
+  a.download = "review-" + items[0].key.slice(0,8) + ".json";
+  const data = items.map(item => [item.key, answers.get(item.key) ?? ""]);
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:"application/json"}));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  dirty = false;
+};
+get("open").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = "";
+  if (dirty && !confirm("Replace your unsaved answers?")) return;
+  try {
+    const rows = JSON.parse(await file.text());
+    if (!Array.isArray(rows) || rows.length !== items.length || !rows.every((r,i) =>
+      Array.isArray(r) && r.length === 2 && r[0] === items[i].key && ["0","1","?",""].includes(r[1]))) throw Error();
+    answers = new Map(rows.filter(r => r[1]));
+    position = Math.max(0,items.findIndex(item => !answers.has(item.key)));
+    dirty = false;
+    show();
+  } catch { get("message").textContent = "That file does not match this packet."; }
+};
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+show();
+</script>
+</html>

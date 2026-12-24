@@ -1,6 +1,9 @@
 """Optional browser smoke test. Use an isolated local Chromium install."""
 
+import json
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
@@ -44,6 +47,38 @@ def check(page, width):
     assert not errors, errors
 
 
+def review(page, folder):
+    html = folder / "review.html"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "benchmark.review",
+            "make",
+            str(html),
+            "--ids",
+            "q02",
+            "--seed",
+            "1",
+        ],
+        check=True,
+    )
+    page.goto(html.as_uri())
+    expect(page.locator("#count")).to_have_text("0 of 24 answered")
+    page.locator('[data-key="?"]').click()
+    page.locator('[data-key="1"]').click()
+    expect(page.locator("#step")).to_have_text("3 / 24")
+    output = folder / "partial.json"
+    with page.expect_download() as download:
+        page.locator("#save").click()
+    download.value.save_as(output)
+    assert [x[1] for x in json.loads(output.read_text())[:3]] == ["?", "1", ""]
+    page.reload()
+    page.locator("#open").set_input_files(output)
+    expect(page.locator("#count")).to_have_text("2 of 24 answered")
+    expect(page.locator("#step")).to_have_text("3 / 24")
+
+
 if __name__ == "__main__":
     with sync_playwright() as p, p.chromium.launch() as browser:
         for viewport in (1360, 390, 320):
@@ -51,3 +86,6 @@ if __name__ == "__main__":
             check(tab, viewport)
             tab.close()
             print("Passed", viewport)
+        with tempfile.TemporaryDirectory() as tmp:
+            review(browser.new_page(), Path(tmp))
+            print("Passed offline review export and resume")

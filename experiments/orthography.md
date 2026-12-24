@@ -24,6 +24,12 @@ The lexical baselines had no matching features for any raw Cyrillic query. Their
 
 **A failure worth checking.** In q02, E5 selected the relevant Clarendon award for Latin Uzbek over Uzbek summaries. Switching only the script moved the undergraduate Reach Oxford award ahead of it. Compare the degree and study-mode constraints in the [question](../data/intents.tsv) with the [two documents](../data/corpus.tsv).
 
+## Second environment
+
+A [separate Ubuntu run](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/runs/51589865526) used the same questions and model. Against Uzbek documents, E5 scored 0.859 for original Latin, 0.649 for Cyrillic and 0.855 for converted input. The gain from conversion was +0.206 [0.135, 0.281]. Against English documents the paired interval again included zero. This run checks sensitivity to the execution environment. It adds no new questions.
+
+Replay the [Ubuntu scores](scripts-ubuntu.tsv) from the repository root with `python3 -m benchmark.scripts --replay experiments/scripts-ubuntu.tsv`.
+
 ## Limits of the intervention
 
 This conversion baseline maps Cyrillic letters and a few context-sensitive patterns, including word-initial е. It maps ц to s, so Швеция becomes Shvesiya while the paired Latin string uses Shvetsiya. The converted wording matches the original exactly in 25 of 32 cases. Recovery on those 25 is expected with a deterministic scorer. The experiment measures sensitivity to these spellings. It cannot establish how a production transliterator will perform on independently collected requests.

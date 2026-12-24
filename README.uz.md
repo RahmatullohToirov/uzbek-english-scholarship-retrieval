@@ -1,6 +1,6 @@
 # Stipendiyalarni oʻzbek va ingliz tillarida qidirish
 
-[English](README.md) · [Maʼlumotlar](data/README.md) · [Natijalar](results/summary.md)
+[Interaktiv tajriba](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/uz/0) · [English](README.md) · [Maʼlumotlar](data/README.md) · [Natijalar](results/summary.md)
 
 Oʻzbek tilida berilgan savolga ingliz tilidagi stipendiya tavsiflaridan mos javob topish qanchalik oson? Ushbu tajriba 24 ta dastur va ikki tilda yozilgan 32 ta savol asosida uchta qidiruv usulini solishtiradi. Savol va tavsif tillari alohida tanlanadi.
 
@@ -10,7 +10,7 @@ Oʻzbek tilida berilgan savolga ingliz tilidagi stipendiya tavsiflaridan mos jav
 
 Oʻzbekcha tavsiflar lotin yozuvida qoldi. Bir xil savollar kirill yozuvida berilganda E5 natijasi 0,860 dan 0,678 ga tushdi. Savollar oddiy qoidalar yordamida yana lotin yozuviga oʻgirilganda natija 0,856 ga yetdi. Inglizcha tavsiflarda esa biror yozuvning ustunligini aniqlash uchun dalil yetarli boʻlmadi.
 
-[Tajriba tafsilotlari](experiments/orthography.md) · [Barcha natijalar](experiments/scripts/summary.md)
+[Natijalarni solishtirish](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) · [Tajriba tafsilotlari](experiments/orthography.md) · [Barcha natijalar](experiments/scripts/summary.md)
 
 ## Ishga tushirish
 
