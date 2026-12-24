@@ -47,7 +47,7 @@ python -m benchmark evaluate --e5 --output fresh
 python -m benchmark search --system e5 --corpus en "Yaponiyada tadqiqot uchun elchixona meni tavsiya qilishi mumkinmi?"
 ```
 
-The reference scores were computed with Python 3.11 on Apple silicon. Different CPU kernels can produce slightly different quantized scores. Keep fresh outputs separate when comparing environments. To intentionally update the checked-in results after changing the data, run `python -m benchmark evaluate --e5 --output results`.
+The reference scores were computed with Python 3.11 on Apple silicon. In a [second run on Ubuntu](experiments/README.md), 5 of 128 top results changed. Both saved score files reproduce their own reports offline. Keep fresh outputs separate when comparing environments. To intentionally update the checked-in results after changing the data, run `python -m benchmark evaluate --e5 --output results`.
 
 ## Experimental design
 
