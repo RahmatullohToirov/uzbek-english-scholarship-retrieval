@@ -24,6 +24,10 @@ For each document language, E5 scored lower with raw Cyrillic than with original
 
 **Why the earlier result changed.** The [first pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/v0.1.0-pilot.1/experiments/orthography.md) could not distinguish a script advantage over English documents. In the expanded pool, the original 32 questions still show little difference (−0.008). The new 64 show a larger decrease (−0.171). The [matched analysis](growth.md) separates these cohorts. Their wording and subject matter differ, so the contrast alone cannot identify a cause.
 
+## Second environment
+
+With the same data on [Ubuntu](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/runs/51595007224), E5 gained +0.257 [0.203, 0.312] over Uzbek summaries and +0.109 [0.048, 0.174] over English summaries after conversion. Both gains had the same sign as the Mac run. The [platform comparison](README.md) uses the same questions and adds no new independent observations.
+
 ## Limitations
 
 The converter reproduces 87 of the 96 Latin questions exactly. In those cases deterministic score recovery follows directly from identical input. It maps ц to s, so Швеция becomes Shvesiya while the pilot uses Shvetsiya. The experiment measures sensitivity to controlled spellings. It cannot establish how well this converter would work on independently collected student requests.

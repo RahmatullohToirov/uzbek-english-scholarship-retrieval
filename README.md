@@ -72,7 +72,7 @@ python -m benchmark.scripts --e5 --output fresh/scripts
 python -m benchmark search --system e5 --corpus en "Yaponiyada tadqiqot uchun elchixona meni tavsiya qilishi mumkinmi?"
 ```
 
-The reference scores were computed with Python 3.11 on Apple silicon. The [original 24-program pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/tag/v0.1.0-pilot.1) is preserved separately. See the [experiment index](experiments/README.md) for cross-platform checks. Keep fresh outputs separate when comparing environments. To update the reference snapshots together, use the same commands with `--output results` and `--output experiments/scripts`, then run `python -m benchmark.growth > experiments/growth.md` and `python -m benchmark.demo` to rebuild the explorer data.
+The reference scores were computed with Python 3.11 on Apple silicon. The [original 24-program pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/tag/v0.1.0-pilot.1) is preserved separately. In the [expanded cross-platform check](experiments/README.md), the two runs agreed on the first result for 366 of 384 base searches. Keep fresh outputs separate when comparing environments. To update the reference snapshots together, use the same commands with `--output results` and `--output experiments/scripts`, then run `python -m benchmark.growth > experiments/growth.md` and `python -m benchmark.demo` to rebuild the explorer data.
 
 ## Experimental design
 
