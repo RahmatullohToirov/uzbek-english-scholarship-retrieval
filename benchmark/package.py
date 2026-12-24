@@ -13,7 +13,7 @@ from .data import DATA, load, source_catalog
 from .exchange import QUERY_LANGS, export
 
 ROOT = DATA.parent
-APP = ("index.html", "style.css", "app.js", "search.js", "demo-data.js")
+APP = ("index.html", "style.css", "app.js", "search.js", "demo-data.js", "contrasts.js")
 
 
 def archive(path, revision, files):
@@ -66,6 +66,7 @@ def package(output, revision):
         "sources.tsv",
         "intents.tsv",
         "uz-cyrl.tsv",
+        "contrasts.tsv",
     ):
         files["data/" + name] = (DATA / name).read_bytes()
     with tempfile.TemporaryDirectory() as tmp:

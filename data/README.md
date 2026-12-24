@@ -38,3 +38,7 @@ The 96 information needs have 288 authored strings across English, Uzbek Latin a
 For a factual correction, cite the program page and update both summaries. For a label correction, identify supporting text and review similar candidates across the corpus. Keep existing IDs stable. Recompute all reports when inputs change. Score files check digests of the retrieval inputs. Catalog metadata is validated separately.
 
 Original project files use the [MIT license](../LICENSE). Provider websites, program names and third-party model files retain their respective terms.
+
+## Requirement pairs
+
+[contrasts.tsv](contrasts.tsv) contains 20 separate bilingual frames. Each has two replacement phrases and the corresponding program IDs. Replace `{}` in each language's frame with its first or second phrase. The [expanded questions](../experiments/contrasts/questions.tsv) use suffixes `a` and `b`. The two questions, both translations and all rankings for a frame belong together. These 40 new intents reuse the 72 summaries and are separate from pilot relevance judgments. Their targets identify textual evidence. They do not establish an applicant’s eligibility. See the [protocol and limitations](../experiments/contrasts.md).

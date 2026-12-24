@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="demo-data.js"></script>
   <script defer src="search.js"></script>
+  <script defer src="contrasts.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -170,6 +171,19 @@
           <a id="study-details" href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/experiments/scripts/summary.md">Paired differences and intervals ↗</a>
         </article>
       </div>
+      <article class="card switch-lab">
+        <div class="kicker">Requirement pairs · 40 bilingual questions</div>
+        <h2>Change one detail. Does the result follow?</h2>
+        <p>Each question points to a different program. Compare the two scores, then check the first result across all 72 programs. Select a program to read its summary.</p>
+        <div class="filters">
+          <label>Pair<select id="contrast-pair"></select></label>
+          <label>Question → summary<select id="contrast-direction"><option value="uz-en">Uzbek → English</option><option value="en-uz">English → Uzbek</option><option value="uz-uz">Uzbek → Uzbek</option><option value="en-en">English → English</option></select></label>
+          <label>Retriever<select id="contrast-model"><option>E5 small int8</option><option>Trigram BM25</option><option>Word BM25</option></select></label>
+        </div>
+        <div id="contrast-results" aria-live="polite"></div>
+        <p id="contrast-stat"></p>
+        <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/experiments/contrasts.md">View all 12 comparisons and scoring rules ↗</a>
+      </article>
     </section>
     <section id="sources" hidden>
       <div class="filters">

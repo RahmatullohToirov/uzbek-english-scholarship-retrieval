@@ -2,6 +2,8 @@
 
 [Stipendiya qidirish](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) · [Interaktiv tajriba](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/uz/0) · [English](README.md) · [Maʼlumotlar](data/README.md) · [Natijalar](results/summary.md)
 
+[Yangi sinovda](experiments/contrasts.md) 20 juft savol bor. Har bir juftlikda bitta talab oʻzgaradi. Oʻzbekcha savollar va inglizcha tavsiflar bilan E5 modeli 20 juftlikdan 17 tasida har ikki savol uchun kerakli dasturni muqobilidan yuqoriga qoʻydi. 14 juftlikda esa ikkala javob ham 72 ta dastur orasida birinchi oʻrinni oldi. [40 ta savolni koʻrish](experiments/contrasts/questions.tsv).
+
 Oʻzbek tilida berilgan savolga ingliz tilidagi stipendiya tavsiflaridan mos javob topish qanchalik oson? Ushbu tajriba 72 ta dastur va ikki tilda yozilgan 96 ta savol asosida uchta qidiruv usulini solishtiradi. Savol va tavsif tillari alohida tanlanadi.
 
 **Dastlabki natija.** Oʻzbekcha savollar va inglizcha tavsiflarda E5 modeli nDCG@10 boʻyicha 0,763 ball oldi. Har ikki matn oʻzbekcha boʻlganda uchta belgidan iborat ketma-ketliklar bilan ishlaydigan BM25 usuli eng yuqori natijani koʻrsatdi (0,957).

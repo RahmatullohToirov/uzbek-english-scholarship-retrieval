@@ -11,6 +11,12 @@ A search for part-time graduate funding at Oxford illustrates the problem. In th
 
 **Pilot scope.** These questions, summaries and relevance labels were drafted with AI assistance and await independent bilingual review. Use the [official sources](data/corpus.tsv) for application decisions.
 
+## Can a search follow one changed requirement?
+
+[Compare 20 bilingual pairs](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) below the script chart. In each pair, the wording stays fixed except for one requirement, such as part-time study versus a second degree. Each question should favor a different scholarship.
+
+With Uzbek questions and English summaries, E5 ranked both intended programs above their paired alternatives in **17 of 20 pairs**. Only **14 pairs** also placed both programs first across all 72 summaries. Trigram BM25 scored 4 and 0 respectively. The [40 new bilingual questions](experiments/contrasts/questions.tsv) form a separate diagnostic set. [See the scoring rules](experiments/contrasts.md) and [all 12 comparisons](experiments/contrasts/summary.md).
+
 ## Results
 
 ![Grouped bar chart showing mean nDCG at 10 for three systems in four language directions](results/ndcg.svg)
@@ -57,6 +63,7 @@ python3 -m benchmark evaluate --replay results/e5.tsv --output reproduced
 python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
 python3 -m benchmark.bilingual --replay experiments/bilingual/e5.tsv --output reproduced/bilingual
 python3 -m benchmark.stability
+python3 -m benchmark.contrasts
 python3 -m benchmark.growth
 python3 -m unittest discover -s tests -v
 ```

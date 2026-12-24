@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the software and include the Git revision of the data you evaluated."
 title: "Uzbek–English Scholarship Retrieval Benchmark"
 type: software
+version: "0.3.0-pilot.3"
+date-released: 2026-12-24
 authors:
   - family-names: Toirov
     given-names: Rahmatulloh

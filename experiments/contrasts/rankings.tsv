@@ -1,0 +1,481 @@
+query_lang	doc_lang	system	id	target	foil	margin	outcome	first	top
+en	en	Word BM25	c01a	clarendon	pershing	4.2364756575	win	True	clarendon
+en	en	Word BM25	c01b	pershing	clarendon	14.3891888276	win	True	pershing
+en	en	Word BM25	c02a	rhodes	weidenfeld	6.8355887589	win	True	rhodes
+en	en	Word BM25	c02b	weidenfeld	rhodes	17.905769751	win	True	weidenfeld
+en	en	Word BM25	c03a	gates	camtrust	10.7797823329	win	True	gates
+en	en	Word BM25	c03b	camtrust	gates	4.9128970552	win	True	camtrust
+en	en	Word BM25	c04a	eth	epfl	5.1131732806	win	True	eth
+en	en	Word BM25	c04b	epfl	eth	16.2581312287	win	True	epfl
+en	en	Word BM25	c05a	lund	kth	-1.7175183096	loss	False	otago
+en	en	Word BM25	c05b	kth	lund	6.1447680838	win	True	kth
+en	en	Word BM25	c06a	nl	twente	16.3341644804	win	True	nl
+en	en	Word BM25	c06b	twente	nl	10.3820395539	win	True	twente
+en	en	Word BM25	c07a	wiut	newuu	8.3257587019	win	True	wiut
+en	en	Word BM25	c07b	newuu	wiut	12.0966719139	win	True	newuu
+en	en	Word BM25	c08a	mbzuai	khalifa	10.0166486231	win	True	mbzuai
+en	en	Word BM25	c08b	khalifa	mbzuai	9.0189457627	win	True	khalifa
+en	en	Word BM25	c09a	yenching	schwarzman	4.3404241696	win	True	yenching
+en	en	Word BM25	c09b	schwarzman	yenching	11.2772596341	win	True	schwarzman
+en	en	Word BM25	c10a	vlir	mastermind	11.1795469851	win	True	vlir
+en	en	Word BM25	c10b	mastermind	vlir	18.7186900133	win	True	mastermind
+en	en	Word BM25	c11a	schmidt	epos	13.1254545017	win	True	schmidt
+en	en	Word BM25	c11b	epos	schmidt	17.8391949089	win	True	epos
+en	en	Word BM25	c12a	emai	ediss	6.5953025267	win	True	emai
+en	en	Word BM25	c12b	ediss	emai	17.7888332429	win	True	ediss
+en	en	Word BM25	c13a	hpc	chips	8.2843155344	win	True	hpc
+en	en	Word BM25	c13b	chips	hpc	11.5073842127	win	True	chips
+en	en	Word BM25	c14a	aimsai	uct	12.6605766944	win	True	aimsai
+en	en	Word BM25	c14b	uct	aimsai	12.9093244891	win	True	uct
+en	en	Word BM25	c15a	melbourne	australia	5.2561789424	win	True	melbourne
+en	en	Word BM25	c15b	australia	melbourne	14.6236404108	win	True	australia
+en	en	Word BM25	c16a	otago	waikato	3.5899021276	win	True	otago
+en	en	Word BM25	c16b	waikato	otago	2.3148947592	win	True	waikato
+en	en	Word BM25	c17a	boutmy	eiffel	10.6649004331	win	True	boutmy
+en	en	Word BM25	c17b	eiffel	boutmy	14.8710207341	win	True	eiffel
+en	en	Word BM25	c18a	mccall	pearson	7.2920908066	win	True	mccall
+en	en	Word BM25	c18b	pearson	mccall	15.0652256328	win	True	pearson
+en	en	Word BM25	c19a	mext	jds	14.3262175057	win	True	mext
+en	en	Word BM25	c19b	jds	mext	4.3497368421	win	True	jds
+en	en	Word BM25	c20a	jjwbgsp	rotary	15.2408747075	win	True	jjwbgsp
+en	en	Word BM25	c20b	rotary	jjwbgsp	13.4983324613	win	True	rotary
+en	en	Trigram BM25	c01a	clarendon	pershing	43.9146007321	win	True	clarendon
+en	en	Trigram BM25	c01b	pershing	clarendon	39.869667418	win	True	pershing
+en	en	Trigram BM25	c02a	rhodes	weidenfeld	19.460532573	win	True	rhodes
+en	en	Trigram BM25	c02b	weidenfeld	rhodes	49.6304970866	win	True	weidenfeld
+en	en	Trigram BM25	c03a	gates	camtrust	42.0825746005	win	True	gates
+en	en	Trigram BM25	c03b	camtrust	gates	65.7597855005	win	True	camtrust
+en	en	Trigram BM25	c04a	eth	epfl	27.5944639119	win	True	eth
+en	en	Trigram BM25	c04b	epfl	eth	60.7520102293	win	True	epfl
+en	en	Trigram BM25	c05a	lund	kth	14.8116924334	win	True	lund
+en	en	Trigram BM25	c05b	kth	lund	25.0252728509	win	True	kth
+en	en	Trigram BM25	c06a	nl	twente	39.1635140282	win	True	nl
+en	en	Trigram BM25	c06b	twente	nl	27.4971890338	win	True	twente
+en	en	Trigram BM25	c07a	wiut	newuu	32.6826852148	win	True	wiut
+en	en	Trigram BM25	c07b	newuu	wiut	28.2970539109	win	True	newuu
+en	en	Trigram BM25	c08a	mbzuai	khalifa	22.8404378504	win	True	mbzuai
+en	en	Trigram BM25	c08b	khalifa	mbzuai	47.2049749125	win	True	khalifa
+en	en	Trigram BM25	c09a	yenching	schwarzman	17.0733101981	win	True	yenching
+en	en	Trigram BM25	c09b	schwarzman	yenching	34.7503782023	win	True	schwarzman
+en	en	Trigram BM25	c10a	vlir	mastermind	36.8041093905	win	True	vlir
+en	en	Trigram BM25	c10b	mastermind	vlir	69.7899966987	win	True	mastermind
+en	en	Trigram BM25	c11a	schmidt	epos	46.8077236378	win	True	schmidt
+en	en	Trigram BM25	c11b	epos	schmidt	67.03732685	win	True	epos
+en	en	Trigram BM25	c12a	emai	ediss	24.2720998875	win	True	emai
+en	en	Trigram BM25	c12b	ediss	emai	79.767415299	win	True	ediss
+en	en	Trigram BM25	c13a	hpc	chips	56.1567345124	win	True	hpc
+en	en	Trigram BM25	c13b	chips	hpc	53.6832283456	win	True	chips
+en	en	Trigram BM25	c14a	aimsai	uct	28.1415748575	win	True	aimsai
+en	en	Trigram BM25	c14b	uct	aimsai	55.0644351148	win	True	uct
+en	en	Trigram BM25	c15a	melbourne	australia	12.6909656345	win	True	melbourne
+en	en	Trigram BM25	c15b	australia	melbourne	41.5593260746	win	True	australia
+en	en	Trigram BM25	c16a	otago	waikato	25.0591002895	win	True	otago
+en	en	Trigram BM25	c16b	waikato	otago	7.1193913489	win	True	waikato
+en	en	Trigram BM25	c17a	boutmy	eiffel	45.355743576	win	True	boutmy
+en	en	Trigram BM25	c17b	eiffel	boutmy	56.1699712724	win	True	eiffel
+en	en	Trigram BM25	c18a	mccall	pearson	21.4623919819	win	True	mccall
+en	en	Trigram BM25	c18b	pearson	mccall	51.6296104249	win	True	pearson
+en	en	Trigram BM25	c19a	mext	jds	70.5128236115	win	True	mext
+en	en	Trigram BM25	c19b	jds	mext	32.2946197749	win	True	jds
+en	en	Trigram BM25	c20a	jjwbgsp	rotary	72.8498653346	win	True	jjwbgsp
+en	en	Trigram BM25	c20b	rotary	jjwbgsp	43.7406781382	win	True	rotary
+en	en	E5 small int8	c01a	clarendon	pershing	0.0422652364	win	True	clarendon
+en	en	E5 small int8	c01b	pershing	clarendon	0.0571882129	win	True	pershing
+en	en	E5 small int8	c02a	rhodes	weidenfeld	0.0327601433	win	True	rhodes
+en	en	E5 small int8	c02b	weidenfeld	rhodes	0.0421459079	win	True	weidenfeld
+en	en	E5 small int8	c03a	gates	camtrust	0.0246376395	win	True	gates
+en	en	E5 small int8	c03b	camtrust	gates	0.0448902845	win	True	camtrust
+en	en	E5 small int8	c04a	eth	epfl	0.0260058641	win	True	eth
+en	en	E5 small int8	c04b	epfl	eth	0.0870342851	win	True	epfl
+en	en	E5 small int8	c05a	lund	kth	0.0247320533	win	True	lund
+en	en	E5 small int8	c05b	kth	lund	-0.003392756	loss	False	lund
+en	en	E5 small int8	c06a	nl	twente	0.0531913042	win	True	nl
+en	en	E5 small int8	c06b	twente	nl	0.0378581882	win	True	twente
+en	en	E5 small int8	c07a	wiut	newuu	0.0235741138	win	True	wiut
+en	en	E5 small int8	c07b	newuu	wiut	0.0258040428	win	True	newuu
+en	en	E5 small int8	c08a	mbzuai	khalifa	0.0608254671	win	True	mbzuai
+en	en	E5 small int8	c08b	khalifa	mbzuai	0.0315467119	win	True	khalifa
+en	en	E5 small int8	c09a	yenching	schwarzman	0.0392567515	win	True	yenching
+en	en	E5 small int8	c09b	schwarzman	yenching	0.0183670521	win	True	schwarzman
+en	en	E5 small int8	c10a	vlir	mastermind	0.0103043914	win	True	vlir
+en	en	E5 small int8	c10b	mastermind	vlir	0.08101511	win	True	mastermind
+en	en	E5 small int8	c11a	schmidt	epos	0.0284227133	win	True	schmidt
+en	en	E5 small int8	c11b	epos	schmidt	0.0988121033	win	True	epos
+en	en	E5 small int8	c12a	emai	ediss	0.038282454	win	True	emai
+en	en	E5 small int8	c12b	ediss	emai	0.0666766167	win	True	ediss
+en	en	E5 small int8	c13a	hpc	chips	0.0470589399	win	True	hpc
+en	en	E5 small int8	c13b	chips	hpc	0.0781058073	win	True	chips
+en	en	E5 small int8	c14a	aimsai	uct	0.0757055879	win	True	aimsai
+en	en	E5 small int8	c14b	uct	aimsai	0.0727676153	win	True	uct
+en	en	E5 small int8	c15a	melbourne	australia	0.0003338456	win	True	melbourne
+en	en	E5 small int8	c15b	australia	melbourne	0.0579345822	win	True	australia
+en	en	E5 small int8	c16a	otago	waikato	0.0498856306	win	True	otago
+en	en	E5 small int8	c16b	waikato	otago	-0.0002456903	loss	False	otago
+en	en	E5 small int8	c17a	boutmy	eiffel	0.0355917215	win	True	boutmy
+en	en	E5 small int8	c17b	eiffel	boutmy	0.0644705892	win	True	eiffel
+en	en	E5 small int8	c18a	mccall	pearson	0.0321924686	win	True	mccall
+en	en	E5 small int8	c18b	pearson	mccall	0.081974268	win	True	pearson
+en	en	E5 small int8	c19a	mext	jds	0.0511141419	win	True	mext
+en	en	E5 small int8	c19b	jds	mext	0.0422974825	win	True	jds
+en	en	E5 small int8	c20a	jjwbgsp	rotary	0.0953189731	win	True	jjwbgsp
+en	en	E5 small int8	c20b	rotary	jjwbgsp	0.0264056921	win	True	rotary
+uz	uz	Word BM25	c01a	clarendon	pershing	20.1946571909	win	True	clarendon
+uz	uz	Word BM25	c01b	pershing	clarendon	6.8049370482	win	True	pershing
+uz	uz	Word BM25	c02a	rhodes	weidenfeld	6.6051779662	win	False	turkiye
+uz	uz	Word BM25	c02b	weidenfeld	rhodes	17.544571047	win	True	weidenfeld
+uz	uz	Word BM25	c03a	gates	camtrust	3.020402492	win	False	abay
+uz	uz	Word BM25	c03b	camtrust	gates	6.9660138109	win	True	camtrust
+uz	uz	Word BM25	c04a	eth	epfl	11.5065892648	win	True	eth
+uz	uz	Word BM25	c04b	epfl	eth	5.9923749143	win	True	epfl
+uz	uz	Word BM25	c05a	lund	kth	2.5276192044	win	False	clarendon
+uz	uz	Word BM25	c05b	kth	lund	9.9062777796	win	True	kth
+uz	uz	Word BM25	c06a	nl	twente	18.601472454	win	True	nl
+uz	uz	Word BM25	c06b	twente	nl	5.6934269916	win	True	twente
+uz	uz	Word BM25	c07a	wiut	newuu	5.9239487078	win	True	wiut
+uz	uz	Word BM25	c07b	newuu	wiut	15.5684199299	win	True	newuu
+uz	uz	Word BM25	c08a	mbzuai	khalifa	13.5213666448	win	True	mbzuai
+uz	uz	Word BM25	c08b	khalifa	mbzuai	6.26132563	win	True	khalifa
+uz	uz	Word BM25	c09a	yenching	schwarzman	8.2148318895	win	True	yenching
+uz	uz	Word BM25	c09b	schwarzman	yenching	7.8913522354	win	True	schwarzman
+uz	uz	Word BM25	c10a	vlir	mastermind	9.0813335431	win	True	vlir
+uz	uz	Word BM25	c10b	mastermind	vlir	11.0156721263	win	True	mastermind
+uz	uz	Word BM25	c11a	schmidt	epos	20.464100138	win	True	schmidt
+uz	uz	Word BM25	c11b	epos	schmidt	6.2245863381	win	True	epos
+uz	uz	Word BM25	c12a	emai	ediss	13.5631125962	win	True	emai
+uz	uz	Word BM25	c12b	ediss	emai	14.7923973908	win	True	ediss
+uz	uz	Word BM25	c13a	hpc	chips	14.5764211758	win	True	hpc
+uz	uz	Word BM25	c13b	chips	hpc	6.1262937357	win	False	osce
+uz	uz	Word BM25	c14a	aimsai	uct	13.0705875322	win	True	aimsai
+uz	uz	Word BM25	c14b	uct	aimsai	3.9041157298	win	True	uct
+uz	uz	Word BM25	c15a	melbourne	australia	15.5233139546	win	True	melbourne
+uz	uz	Word BM25	c15b	australia	melbourne	11.1824613108	win	True	australia
+uz	uz	Word BM25	c16a	otago	waikato	9.3828974762	win	True	otago
+uz	uz	Word BM25	c16b	waikato	otago	9.0451086129	win	True	waikato
+uz	uz	Word BM25	c17a	boutmy	eiffel	11.0906038052	win	True	boutmy
+uz	uz	Word BM25	c17b	eiffel	boutmy	0.715306779	win	False	turkiye
+uz	uz	Word BM25	c18a	mccall	pearson	-1.3916971961	loss	False	weidenfeld
+uz	uz	Word BM25	c18b	pearson	mccall	24.2853582082	win	True	pearson
+uz	uz	Word BM25	c19a	mext	jds	11.4258125451	win	True	mext
+uz	uz	Word BM25	c19b	jds	mext	1.4789359958	win	True	jds
+uz	uz	Word BM25	c20a	jjwbgsp	rotary	5.9441417522	win	False	weidenfeld
+uz	uz	Word BM25	c20b	rotary	jjwbgsp	10.964267314	win	True	rotary
+uz	uz	Trigram BM25	c01a	clarendon	pershing	87.4224995313	win	True	clarendon
+uz	uz	Trigram BM25	c01b	pershing	clarendon	23.6160693393	win	True	pershing
+uz	uz	Trigram BM25	c02a	rhodes	weidenfeld	32.9608437866	win	True	rhodes
+uz	uz	Trigram BM25	c02b	weidenfeld	rhodes	60.3691683756	win	True	weidenfeld
+uz	uz	Trigram BM25	c03a	gates	camtrust	16.6840035532	win	True	gates
+uz	uz	Trigram BM25	c03b	camtrust	gates	75.1577363803	win	True	camtrust
+uz	uz	Trigram BM25	c04a	eth	epfl	53.1283541217	win	True	eth
+uz	uz	Trigram BM25	c04b	epfl	eth	53.1908362157	win	True	epfl
+uz	uz	Trigram BM25	c05a	lund	kth	11.0748752208	win	True	lund
+uz	uz	Trigram BM25	c05b	kth	lund	44.3964684216	win	True	kth
+uz	uz	Trigram BM25	c06a	nl	twente	50.732732705	win	True	nl
+uz	uz	Trigram BM25	c06b	twente	nl	41.9641878244	win	True	twente
+uz	uz	Trigram BM25	c07a	wiut	newuu	28.5349969458	win	True	wiut
+uz	uz	Trigram BM25	c07b	newuu	wiut	49.8503039118	win	True	newuu
+uz	uz	Trigram BM25	c08a	mbzuai	khalifa	78.7417429068	win	True	mbzuai
+uz	uz	Trigram BM25	c08b	khalifa	mbzuai	35.195022727	win	True	khalifa
+uz	uz	Trigram BM25	c09a	yenching	schwarzman	45.7815564144	win	True	yenching
+uz	uz	Trigram BM25	c09b	schwarzman	yenching	0.7330768474	win	True	schwarzman
+uz	uz	Trigram BM25	c10a	vlir	mastermind	47.3439112256	win	True	vlir
+uz	uz	Trigram BM25	c10b	mastermind	vlir	92.9942956726	win	True	mastermind
+uz	uz	Trigram BM25	c11a	schmidt	epos	39.8318595824	win	True	schmidt
+uz	uz	Trigram BM25	c11b	epos	schmidt	43.7123450123	win	True	epos
+uz	uz	Trigram BM25	c12a	emai	ediss	61.5565604551	win	True	emai
+uz	uz	Trigram BM25	c12b	ediss	emai	93.9377136138	win	True	ediss
+uz	uz	Trigram BM25	c13a	hpc	chips	98.237802638	win	True	hpc
+uz	uz	Trigram BM25	c13b	chips	hpc	33.328882937	win	True	chips
+uz	uz	Trigram BM25	c14a	aimsai	uct	79.1855538804	win	True	aimsai
+uz	uz	Trigram BM25	c14b	uct	aimsai	51.9129637417	win	True	uct
+uz	uz	Trigram BM25	c15a	melbourne	australia	34.1304575042	win	True	melbourne
+uz	uz	Trigram BM25	c15b	australia	melbourne	37.9458357058	win	True	australia
+uz	uz	Trigram BM25	c16a	otago	waikato	53.6221405369	win	True	otago
+uz	uz	Trigram BM25	c16b	waikato	otago	27.5931425093	win	True	waikato
+uz	uz	Trigram BM25	c17a	boutmy	eiffel	51.8539135486	win	True	boutmy
+uz	uz	Trigram BM25	c17b	eiffel	boutmy	3.6555120353	win	True	eiffel
+uz	uz	Trigram BM25	c18a	mccall	pearson	12.1581718743	win	False	weidenfeld
+uz	uz	Trigram BM25	c18b	pearson	mccall	58.7292969879	win	True	pearson
+uz	uz	Trigram BM25	c19a	mext	jds	56.0753799499	win	True	mext
+uz	uz	Trigram BM25	c19b	jds	mext	54.6127791635	win	True	jds
+uz	uz	Trigram BM25	c20a	jjwbgsp	rotary	68.5495530893	win	True	jjwbgsp
+uz	uz	Trigram BM25	c20b	rotary	jjwbgsp	27.1563890336	win	True	rotary
+uz	uz	E5 small int8	c01a	clarendon	pershing	0.0165930986	win	True	clarendon
+uz	uz	E5 small int8	c01b	pershing	clarendon	0.0263851285	win	True	pershing
+uz	uz	E5 small int8	c02a	rhodes	weidenfeld	0.0375959873	win	True	rhodes
+uz	uz	E5 small int8	c02b	weidenfeld	rhodes	0.0193587542	win	True	weidenfeld
+uz	uz	E5 small int8	c03a	gates	camtrust	0.0604282618	win	True	gates
+uz	uz	E5 small int8	c03b	camtrust	gates	0.0162639618	win	False	polimi
+uz	uz	E5 small int8	c04a	eth	epfl	0.0252982378	win	True	eth
+uz	uz	E5 small int8	c04b	epfl	eth	0.0231019855	win	True	epfl
+uz	uz	E5 small int8	c05a	lund	kth	-0.0158518553	loss	False	kth
+uz	uz	E5 small int8	c05b	kth	lund	0.0171413422	win	True	kth
+uz	uz	E5 small int8	c06a	nl	twente	0.0914083719	win	True	nl
+uz	uz	E5 small int8	c06b	twente	nl	-0.0252671242	loss	False	nl
+uz	uz	E5 small int8	c07a	wiut	newuu	0.017981708	win	True	wiut
+uz	uz	E5 small int8	c07b	newuu	wiut	0.0412890315	win	True	newuu
+uz	uz	E5 small int8	c08a	mbzuai	khalifa	0.0363588333	win	True	mbzuai
+uz	uz	E5 small int8	c08b	khalifa	mbzuai	0.0459766388	win	True	khalifa
+uz	uz	E5 small int8	c09a	yenching	schwarzman	0.0428269506	win	True	yenching
+uz	uz	E5 small int8	c09b	schwarzman	yenching	0.0124570131	win	True	schwarzman
+uz	uz	E5 small int8	c10a	vlir	mastermind	0.0345242023	win	True	vlir
+uz	uz	E5 small int8	c10b	mastermind	vlir	0.0354709625	win	True	mastermind
+uz	uz	E5 small int8	c11a	schmidt	epos	0.0417131782	win	True	schmidt
+uz	uz	E5 small int8	c11b	epos	schmidt	0.0536389351	win	True	epos
+uz	uz	E5 small int8	c12a	emai	ediss	0.0484750271	win	True	emai
+uz	uz	E5 small int8	c12b	ediss	emai	0.0575901866	win	True	ediss
+uz	uz	E5 small int8	c13a	hpc	chips	0.0387418866	win	True	hpc
+uz	uz	E5 small int8	c13b	chips	hpc	0.0260320902	win	False	boutmy
+uz	uz	E5 small int8	c14a	aimsai	uct	0.0650139451	win	True	aimsai
+uz	uz	E5 small int8	c14b	uct	aimsai	0.0203344822	win	True	uct
+uz	uz	E5 small int8	c15a	melbourne	australia	0.0172578096	win	False	monash
+uz	uz	E5 small int8	c15b	australia	melbourne	0.0389993191	win	True	australia
+uz	uz	E5 small int8	c16a	otago	waikato	0.0069695711	win	True	otago
+uz	uz	E5 small int8	c16b	waikato	otago	0.0292639732	win	True	waikato
+uz	uz	E5 small int8	c17a	boutmy	eiffel	0.0508525968	win	True	boutmy
+uz	uz	E5 small int8	c17b	eiffel	boutmy	0.0157786012	win	True	eiffel
+uz	uz	E5 small int8	c18a	mccall	pearson	-0.0048599243	loss	False	hkpfs
+uz	uz	E5 small int8	c18b	pearson	mccall	0.0425283313	win	True	pearson
+uz	uz	E5 small int8	c19a	mext	jds	0.0105989575	win	True	mext
+uz	uz	E5 small int8	c19b	jds	mext	0.0409626365	win	True	jds
+uz	uz	E5 small int8	c20a	jjwbgsp	rotary	0.0289534926	win	False	hkpfs
+uz	uz	E5 small int8	c20b	rotary	jjwbgsp	0.0573626161	win	False	hkpfs
+en	uz	Word BM25	c01a	clarendon	pershing	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c01b	pershing	clarendon	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c02a	rhodes	weidenfeld	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c02b	weidenfeld	rhodes	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c03a	gates	camtrust	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c03b	camtrust	gates	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c04a	eth	epfl	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c04b	epfl	eth	3.744752221	win	True	epfl
+en	uz	Word BM25	c05a	lund	kth	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c05b	kth	lund	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c06a	nl	twente	1.8423991616	win	False	khalifa
+en	uz	Word BM25	c06b	twente	nl	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c07a	wiut	newuu	3.8729842837	win	True	wiut
+en	uz	Word BM25	c07b	newuu	wiut	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c08a	mbzuai	khalifa	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c08b	khalifa	mbzuai	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c09a	yenching	schwarzman	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c09b	schwarzman	yenching	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c10a	vlir	mastermind	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c10b	mastermind	vlir	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c11a	schmidt	epos	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c11b	epos	schmidt	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c12a	emai	ediss	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c12b	ediss	emai	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c13a	hpc	chips	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c13b	chips	hpc	3.567572132	win	True	chips
+en	uz	Word BM25	c14a	aimsai	uct	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c14b	uct	aimsai	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c15a	melbourne	australia	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c15b	australia	melbourne	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c16a	otago	waikato	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c16b	waikato	otago	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c17a	boutmy	eiffel	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c17b	eiffel	boutmy	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c18a	mccall	pearson	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c18b	pearson	mccall	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c19a	mext	jds	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c19b	jds	mext	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c20a	jjwbgsp	rotary	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Word BM25	c20b	rotary	jjwbgsp	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+en	uz	Trigram BM25	c01a	clarendon	pershing	2.5012637721	win	False	bradford
+en	uz	Trigram BM25	c01b	pershing	clarendon	4.0741555871	win	False	knight
+en	uz	Trigram BM25	c02a	rhodes	weidenfeld	5.9723372796	win	False	chips
+en	uz	Trigram BM25	c02b	weidenfeld	rhodes	-0.7995181716	loss	False	chips
+en	uz	Trigram BM25	c03a	gates	camtrust	1.1351840622	win	True	gates
+en	uz	Trigram BM25	c03b	camtrust	gates	4.5122573407	win	False	boutmy
+en	uz	Trigram BM25	c04a	eth	epfl	-3.7228480623	loss	False	edinburgh
+en	uz	Trigram BM25	c04b	epfl	eth	25.1744064201	win	True	epfl
+en	uz	Trigram BM25	c05a	lund	kth	-1.6619330201	loss	False	aliyev
+en	uz	Trigram BM25	c05b	kth	lund	1.6390888248	win	False	newuu
+en	uz	Trigram BM25	c06a	nl	twente	3.5374733197	win	False	aliyev
+en	uz	Trigram BM25	c06b	twente	nl	1.2828223258	win	False	kgps
+en	uz	Trigram BM25	c07a	wiut	newuu	25.8618821231	win	True	wiut
+en	uz	Trigram BM25	c07b	newuu	wiut	-14.7820394269	loss	False	wiut
+en	uz	Trigram BM25	c08a	mbzuai	khalifa	3.9812092511	win	False	aliyev
+en	uz	Trigram BM25	c08b	khalifa	mbzuai	-0.9841823737	loss	False	wiut
+en	uz	Trigram BM25	c09a	yenching	schwarzman	-0.0410853542	loss	False	aliyev
+en	uz	Trigram BM25	c09b	schwarzman	yenching	-1.3521285426	loss	False	nus
+en	uz	Trigram BM25	c10a	vlir	mastermind	5.9895121074	win	False	twente
+en	uz	Trigram BM25	c10b	mastermind	vlir	-2.085208715	loss	False	aliyev
+en	uz	Trigram BM25	c11a	schmidt	epos	-2.1128393218	loss	False	aimsai
+en	uz	Trigram BM25	c11b	epos	schmidt	1.8141481108	win	True	epos
+en	uz	Trigram BM25	c12a	emai	ediss	-5.057564343	loss	False	chips
+en	uz	Trigram BM25	c12b	ediss	emai	13.1577630889	win	True	ediss
+en	uz	Trigram BM25	c13a	hpc	chips	11.4542718813	win	True	hpc
+en	uz	Trigram BM25	c13b	chips	hpc	12.3434651932	win	True	chips
+en	uz	Trigram BM25	c14a	aimsai	uct	-5.6638548746	loss	False	edinburgh
+en	uz	Trigram BM25	c14b	uct	aimsai	-0.3620495545	loss	False	twente
+en	uz	Trigram BM25	c15a	melbourne	australia	-0.107344571	loss	False	mbzuai
+en	uz	Trigram BM25	c15b	australia	melbourne	2.2079820066	win	False	hpc
+en	uz	Trigram BM25	c16a	otago	waikato	0.7093412411	win	False	epfl
+en	uz	Trigram BM25	c16b	waikato	otago	5.4983704608	win	False	chips
+en	uz	Trigram BM25	c17a	boutmy	eiffel	6.4365350319	win	True	boutmy
+en	uz	Trigram BM25	c17b	eiffel	boutmy	-4.5937964579	loss	False	pausti
+en	uz	Trigram BM25	c18a	mccall	pearson	1.6228341568	win	False	epfl
+en	uz	Trigram BM25	c18b	pearson	mccall	-0.1351042163	loss	False	camtrust
+en	uz	Trigram BM25	c19a	mext	jds	5.9198967032	win	False	nus
+en	uz	Trigram BM25	c19b	jds	mext	15.3930724836	win	False	wiut
+en	uz	Trigram BM25	c20a	jjwbgsp	rotary	-3.0420277289	loss	False	aliyev
+en	uz	Trigram BM25	c20b	rotary	jjwbgsp	3.8168840269	win	False	kgps
+en	uz	E5 small int8	c01a	clarendon	pershing	0.0295635462	win	True	clarendon
+en	uz	E5 small int8	c01b	pershing	clarendon	0.0257284045	win	False	rhodes
+en	uz	E5 small int8	c02a	rhodes	weidenfeld	0.0316035151	win	True	rhodes
+en	uz	E5 small int8	c02b	weidenfeld	rhodes	0.0081042051	win	True	weidenfeld
+en	uz	E5 small int8	c03a	gates	camtrust	0.0325869322	win	True	gates
+en	uz	E5 small int8	c03b	camtrust	gates	0.0340527296	win	True	camtrust
+en	uz	E5 small int8	c04a	eth	epfl	0.0082672834	win	False	monash
+en	uz	E5 small int8	c04b	epfl	eth	0.0229395628	win	True	epfl
+en	uz	E5 small int8	c05a	lund	kth	-0.0002405643	loss	False	monash
+en	uz	E5 small int8	c05b	kth	lund	-0.0037302971	loss	False	aimsai
+en	uz	E5 small int8	c06a	nl	twente	0.0559596419	win	True	nl
+en	uz	E5 small int8	c06b	twente	nl	0.0014725327	win	False	mastermind
+en	uz	E5 small int8	c07a	wiut	newuu	0.0337055922	win	True	wiut
+en	uz	E5 small int8	c07b	newuu	wiut	0.0294494629	win	True	newuu
+en	uz	E5 small int8	c08a	mbzuai	khalifa	0.0110907555	win	True	mbzuai
+en	uz	E5 small int8	c08b	khalifa	mbzuai	0.0120295286	win	True	khalifa
+en	uz	E5 small int8	c09a	yenching	schwarzman	0.0215505362	win	True	yenching
+en	uz	E5 small int8	c09b	schwarzman	yenching	-0.0062161684	loss	False	yenching
+en	uz	E5 small int8	c10a	vlir	mastermind	0.0127557516	win	True	vlir
+en	uz	E5 small int8	c10b	mastermind	vlir	0.0294973254	win	True	mastermind
+en	uz	E5 small int8	c11a	schmidt	epos	0.0263908505	win	True	schmidt
+en	uz	E5 small int8	c11b	epos	schmidt	0.0767275691	win	True	epos
+en	uz	E5 small int8	c12a	emai	ediss	0.029933989	win	True	emai
+en	uz	E5 small int8	c12b	ediss	emai	0.0390621424	win	True	ediss
+en	uz	E5 small int8	c13a	hpc	chips	0.0167336464	win	True	hpc
+en	uz	E5 small int8	c13b	chips	hpc	0.0405332446	win	True	chips
+en	uz	E5 small int8	c14a	aimsai	uct	0.0751850605	win	True	aimsai
+en	uz	E5 small int8	c14b	uct	aimsai	0.0230556726	win	True	uct
+en	uz	E5 small int8	c15a	melbourne	australia	0.0028606653	win	False	monash
+en	uz	E5 small int8	c15b	australia	melbourne	0.0222854614	win	True	australia
+en	uz	E5 small int8	c16a	otago	waikato	-0.0046693087	loss	False	waikato
+en	uz	E5 small int8	c16b	waikato	otago	0.0271897912	win	True	waikato
+en	uz	E5 small int8	c17a	boutmy	eiffel	0.0158218741	win	True	boutmy
+en	uz	E5 small int8	c17b	eiffel	boutmy	0.0289465189	win	True	eiffel
+en	uz	E5 small int8	c18a	mccall	pearson	-0.0168103576	loss	False	pearson
+en	uz	E5 small int8	c18b	pearson	mccall	0.0289208889	win	True	pearson
+en	uz	E5 small int8	c19a	mext	jds	0.0335958004	win	True	mext
+en	uz	E5 small int8	c19b	jds	mext	0.0200241804	win	True	jds
+en	uz	E5 small int8	c20a	jjwbgsp	rotary	0.0326721668	win	False	rackham
+en	uz	E5 small int8	c20b	rotary	jjwbgsp	0.0448637605	win	False	hkpfs
+uz	en	Word BM25	c01a	clarendon	pershing	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c01b	pershing	clarendon	3.9228779312	win	True	pershing
+uz	en	Word BM25	c02a	rhodes	weidenfeld	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c02b	weidenfeld	rhodes	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c03a	gates	camtrust	0.0	tie	False	aliyev
+uz	en	Word BM25	c03b	camtrust	gates	0.0	tie	False	aliyev
+uz	en	Word BM25	c04a	eth	epfl	0.0	tie	False	aliyev
+uz	en	Word BM25	c04b	epfl	eth	0.0	tie	False	aliyev
+uz	en	Word BM25	c05a	lund	kth	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c05b	kth	lund	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c06a	nl	twente	2.9783364498	win	False	aliyev
+uz	en	Word BM25	c06b	twente	nl	-2.9783364498	loss	False	aliyev
+uz	en	Word BM25	c07a	wiut	newuu	3.9228779312	win	True	wiut
+uz	en	Word BM25	c07b	newuu	wiut	0.0	tie	False	aliyev
+uz	en	Word BM25	c08a	mbzuai	khalifa	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c08b	khalifa	mbzuai	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c09a	yenching	schwarzman	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c09b	schwarzman	yenching	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c10a	vlir	mastermind	0.0	tie	False	aliyev
+uz	en	Word BM25	c10b	mastermind	vlir	0.0	tie	False	aliyev
+uz	en	Word BM25	c11a	schmidt	epos	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c11b	epos	schmidt	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c12a	emai	ediss	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c12b	ediss	emai	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c13a	hpc	chips	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c13b	chips	hpc	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c14a	aimsai	uct	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c14b	uct	aimsai	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c15a	melbourne	australia	0.0	tie	False	aliyev
+uz	en	Word BM25	c15b	australia	melbourne	0.0	tie	False	aliyev
+uz	en	Word BM25	c16a	otago	waikato	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c16b	waikato	otago	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c17a	boutmy	eiffel	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c17b	eiffel	boutmy	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c18a	mccall	pearson	3.0221723237	win	False	aliyev
+uz	en	Word BM25	c18b	pearson	mccall	-3.0221723237	loss	False	aliyev
+uz	en	Word BM25	c19a	mext	jds	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c19b	jds	mext	0	tie	False	aauw,abay,adb,aimsai,aliyev,ashesi,australia,boutmy,bradford,brunei,camtrust,chevening,chips,clarendon,edinburgh,ediss,eiffel,emai,epfl,epos,erasmus,eth,fulbright,gates,goi,hkpfs,hpc,hungaricum,jds,jjwbgsp,kaust,kgps,khalifa,knb,knight,kth,lund,mastermind,mbzuai,mccall,melbourne,mext,monash,newuu,nl,nus,oas,osce,otago,pausti,pearson,pecpg,pershing,polimi,rackham,reach,rhodes,romania,rotary,rtp,schmidt,schwarzman,sics,taiwanicdf,turkiye,twente,uct,vlir,waikato,weidenfeld,wiut,yenching
+uz	en	Word BM25	c20a	jjwbgsp	rotary	0.0	tie	False	aliyev
+uz	en	Word BM25	c20b	rotary	jjwbgsp	0.0	tie	False	aliyev
+uz	en	Trigram BM25	c01a	clarendon	pershing	8.8183779313	win	False	ashesi
+uz	en	Trigram BM25	c01b	pershing	clarendon	15.6683824867	win	True	pershing
+uz	en	Trigram BM25	c02a	rhodes	weidenfeld	2.9864737243	win	False	abay
+uz	en	Trigram BM25	c02b	weidenfeld	rhodes	-4.8802445733	loss	False	abay
+uz	en	Trigram BM25	c03a	gates	camtrust	-0.4647042086	loss	False	oas
+uz	en	Trigram BM25	c03b	camtrust	gates	3.0406611856	win	False	abay
+uz	en	Trigram BM25	c04a	eth	epfl	-5.6481189336	loss	False	pearson
+uz	en	Trigram BM25	c04b	epfl	eth	8.755703292	win	False	newuu
+uz	en	Trigram BM25	c05a	lund	kth	3.8397578969	win	False	abay
+uz	en	Trigram BM25	c05b	kth	lund	-5.7117356884	loss	False	kaust
+uz	en	Trigram BM25	c06a	nl	twente	1.6279179467	win	False	mccall
+uz	en	Trigram BM25	c06b	twente	nl	-5.3519998429	loss	False	nl
+uz	en	Trigram BM25	c07a	wiut	newuu	21.2173812691	win	True	wiut
+uz	en	Trigram BM25	c07b	newuu	wiut	-0.7533070941	loss	False	wiut
+uz	en	Trigram BM25	c08a	mbzuai	khalifa	7.5774331269	win	False	bradford
+uz	en	Trigram BM25	c08b	khalifa	mbzuai	0.3766902897	win	False	romania
+uz	en	Trigram BM25	c09a	yenching	schwarzman	8.3108084126	win	True	yenching
+uz	en	Trigram BM25	c09b	schwarzman	yenching	-11.4185324698	loss	False	wiut
+uz	en	Trigram BM25	c10a	vlir	mastermind	7.3156680442	win	True	vlir
+uz	en	Trigram BM25	c10b	mastermind	vlir	-3.7553667978	loss	False	vlir
+uz	en	Trigram BM25	c11a	schmidt	epos	1.2784845667	win	True	schmidt
+uz	en	Trigram BM25	c11b	epos	schmidt	-5.1377158433	loss	False	schmidt
+uz	en	Trigram BM25	c12a	emai	ediss	-2.2554251392	loss	False	mccall
+uz	en	Trigram BM25	c12b	ediss	emai	9.2003726454	win	True	ediss
+uz	en	Trigram BM25	c13a	hpc	chips	21.5852526009	win	True	hpc
+uz	en	Trigram BM25	c13b	chips	hpc	-3.5902733942	loss	False	mccall
+uz	en	Trigram BM25	c14a	aimsai	uct	4.0003170987	win	False	mccall
+uz	en	Trigram BM25	c14b	uct	aimsai	6.1397080454	win	False	vlir
+uz	en	Trigram BM25	c15a	melbourne	australia	2.6056154544	win	False	bradford
+uz	en	Trigram BM25	c15b	australia	melbourne	4.9847594125	win	False	vlir
+uz	en	Trigram BM25	c16a	otago	waikato	-6.6843412756	loss	False	mccall
+uz	en	Trigram BM25	c16b	waikato	otago	6.955382026	win	False	turkiye
+uz	en	Trigram BM25	c17a	boutmy	eiffel	-5.1545098429	loss	False	schmidt
+uz	en	Trigram BM25	c17b	eiffel	boutmy	0.0684855355	win	False	bradford
+uz	en	Trigram BM25	c18a	mccall	pearson	3.5264664854	win	True	mccall
+uz	en	Trigram BM25	c18b	pearson	mccall	-0.3032722149	loss	False	mccall
+uz	en	Trigram BM25	c19a	mext	jds	-4.344121279	loss	False	rackham
+uz	en	Trigram BM25	c19b	jds	mext	20.2415469947	win	False	wiut
+uz	en	Trigram BM25	c20a	jjwbgsp	rotary	7.8087512479	win	False	vlir
+uz	en	Trigram BM25	c20b	rotary	jjwbgsp	-5.9555804401	loss	False	vlir
+uz	en	E5 small int8	c01a	clarendon	pershing	0.0127946138	win	True	clarendon
+uz	en	E5 small int8	c01b	pershing	clarendon	0.0298596025	win	True	pershing
+uz	en	E5 small int8	c02a	rhodes	weidenfeld	0.0207451582	win	True	rhodes
+uz	en	E5 small int8	c02b	weidenfeld	rhodes	0.0196371078	win	True	weidenfeld
+uz	en	E5 small int8	c03a	gates	camtrust	0.02935642	win	True	gates
+uz	en	E5 small int8	c03b	camtrust	gates	0.0067992806	win	False	abay
+uz	en	E5 small int8	c04a	eth	epfl	0.0051035881	win	False	aliyev
+uz	en	E5 small int8	c04b	epfl	eth	0.0278288722	win	True	epfl
+uz	en	E5 small int8	c05a	lund	kth	-0.0243632793	loss	False	abay
+uz	en	E5 small int8	c05b	kth	lund	0.0195018053	win	False	abay
+uz	en	E5 small int8	c06a	nl	twente	0.053688705	win	True	nl
+uz	en	E5 small int8	c06b	twente	nl	-0.0143550634	loss	False	nl
+uz	en	E5 small int8	c07a	wiut	newuu	0.0168965459	win	True	wiut
+uz	en	E5 small int8	c07b	newuu	wiut	0.021176219	win	False	jds
+uz	en	E5 small int8	c08a	mbzuai	khalifa	0.0359341502	win	True	mbzuai
+uz	en	E5 small int8	c08b	khalifa	mbzuai	-0.0031632781	loss	False	abay
+uz	en	E5 small int8	c09a	yenching	schwarzman	0.0474735498	win	True	yenching
+uz	en	E5 small int8	c09b	schwarzman	yenching	0.0004073977	win	True	schwarzman
+uz	en	E5 small int8	c10a	vlir	mastermind	0.03687042	win	True	vlir
+uz	en	E5 small int8	c10b	mastermind	vlir	0.0274074674	win	True	mastermind
+uz	en	E5 small int8	c11a	schmidt	epos	0.0325205326	win	True	schmidt
+uz	en	E5 small int8	c11b	epos	schmidt	0.0296887755	win	True	epos
+uz	en	E5 small int8	c12a	emai	ediss	0.040512681	win	True	emai
+uz	en	E5 small int8	c12b	ediss	emai	0.038282454	win	True	ediss
+uz	en	E5 small int8	c13a	hpc	chips	0.0206922889	win	True	hpc
+uz	en	E5 small int8	c13b	chips	hpc	0.0180740952	win	True	chips
+uz	en	E5 small int8	c14a	aimsai	uct	0.0317917466	win	True	aimsai
+uz	en	E5 small int8	c14b	uct	aimsai	0.0278920531	win	True	uct
+uz	en	E5 small int8	c15a	melbourne	australia	0.0123770237	win	True	melbourne
+uz	en	E5 small int8	c15b	australia	melbourne	0.0349053144	win	True	australia
+uz	en	E5 small int8	c16a	otago	waikato	0.021635294	win	True	otago
+uz	en	E5 small int8	c16b	waikato	otago	0.0113309026	win	True	waikato
+uz	en	E5 small int8	c17a	boutmy	eiffel	0.0133304	win	True	boutmy
+uz	en	E5 small int8	c17b	eiffel	boutmy	0.0402523875	win	True	eiffel
+uz	en	E5 small int8	c18a	mccall	pearson	0.0208114386	win	True	mccall
+uz	en	E5 small int8	c18b	pearson	mccall	0.0173562169	win	True	pearson
+uz	en	E5 small int8	c19a	mext	jds	0.0107038617	win	True	mext
+uz	en	E5 small int8	c19b	jds	mext	0.0135115981	win	True	jds
+uz	en	E5 small int8	c20a	jjwbgsp	rotary	0.0670611858	win	True	jjwbgsp
+uz	en	E5 small int8	c20b	rotary	jjwbgsp	0.021376431	win	True	rotary

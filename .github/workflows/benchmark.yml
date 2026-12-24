@@ -40,6 +40,9 @@ jobs:
           cmp experiments/growth.md reproduced/growth.md
           python -m benchmark.stability > reproduced/stability.md
           cmp experiments/stability.md reproduced/stability.md
+          python -m benchmark.contrasts
+          diff -ru --exclude=e5.tsv experiments/contrasts reproduced/contrasts
+          cmp docs/contrasts.js reproduced/contrasts/contrasts.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.python == '3.11'
         with:

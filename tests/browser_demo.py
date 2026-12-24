@@ -1,13 +1,17 @@
 """Optional browser smoke test. Use an isolated local Chromium install."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
-URL = (Path(__file__).resolve().parents[1] / "docs" / "index.html").as_uri()
+URL = (
+    os.environ.get("EXPLORER_URL")
+    or (Path(__file__).resolve().parents[1] / "docs" / "index.html").as_uri()
+)
 
 
 def check(page, width):
@@ -40,6 +44,19 @@ def check(page, width):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     if len(sys.argv) > 1:
         page.screenshot(path=f"{sys.argv[1]}/study-{width}.png", full_page=True)
+    expect(page.locator("#contrast-pair option")).to_have_count(20)
+    expect(page.locator("#contrast-stat")).to_contain_text(
+        "17 pairs and ranked first overall in 14"
+    )
+    page.select_option("#contrast-pair", "c03")
+    expect(page.locator("#contrast-results")).to_contain_text("Abay")
+    page.locator("#contrast-results button").first.click()
+    expect(page.locator("#doc-title")).to_contain_text("Gates Cambridge")
+    page.keyboard.press("Escape")
+    page.select_option("#contrast-direction", "en-uz")
+    page.select_option("#contrast-model", label="Word BM25")
+    expect(page.locator("#contrast-stat")).to_contain_text("in 0 pairs")
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.locator(".bar").nth(2).click()
     expect(page.locator("#query")).to_contain_text("Shvesiyada")
     page.reload()

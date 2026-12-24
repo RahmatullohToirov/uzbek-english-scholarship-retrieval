@@ -44,12 +44,12 @@ function scale(value) {
   return track;
 }
 
-function showDocument(key, view = state.corpus) {
+function showDocument(key, view = state.corpus, fromPair = false) {
   const doc = docs[key];
   const positive = questions[state.id].labels.includes(key);
   const meta = sources[key];
   text("publisher", meta.publisher + " · Source checked " + meta.checked);
-  text("status", ["sources", "search"].includes(state.tab) ? meta.destination : positive ? "Labeled relevant" : "Outside the pilot relevance set");
+  text("status", fromPair || ["sources", "search"].includes(state.tab) ? meta.destination : positive ? "Labeled relevant" : "Outside the pilot relevance set");
   text("doc-title", doc.name);
   text("body-en", doc.en);
   text("body-uz", doc.uz);
@@ -288,3 +288,48 @@ $("more").onclick = () => { expanded = !expanded; renderRanking(); };
 const liveSearch = setupSearch();
 window.addEventListener("hashchange", render);
 render();
+
+function renderContrast() {
+  const [qlang, dlang] = $("contrast-direction").value.split("-");
+  const model = $("contrast-model").value;
+  const rows = contrasts.rows.filter(r =>
+    r.query_lang === qlang && r.doc_lang === dlang && r.system === model);
+  const pair = $("contrast-pair").value;
+  const results = $("contrast-results");
+  results.replaceChildren();
+  const program = key => {
+    const button = part("button", contrasts.names[key]);
+    button.onclick = () => showDocument(key, dlang, true);
+    return button;
+  };
+  const wins = {}, first = {};
+  for (const r of rows) {
+    const id = r.id.slice(0, -1);
+    if (r.outcome === "win") wins[id] = (wins[id] || 0) + 1;
+    if (r.first) first[id] = (first[id] || 0) + 1;
+    if (id !== pair) continue;
+    const panel = document.createElement("div");
+    const question = part("h3", contrasts.questions.find(q => q.id === r.id)[qlang]);
+    question.lang = qlang;
+    const verdict = {win:"Target ahead", tie:"Equal scores", loss:"Alternative ahead"}[r.outcome];
+    const top = r.top.split(",");
+    panel.append(question, part("small", "Intended program"), program(r.target),
+      part("small", "Alternative"), program(r.foil),
+      part("strong", verdict + " · " + (r.margin > 0 ? "+" : "") + r.margin.toFixed(4)),
+      part("small", "First across all 72"));
+    panel.append(top.length === 1 ? program(top[0]) : part("span", top.length + " programs tied"));
+    results.append(panel);
+  }
+  const both = counts => Object.values(counts).filter(n => n === 2).length;
+  text("contrast-stat", "Across 20 pairs, both targets beat their alternatives in " + both(wins)
+    + " pairs and ranked first overall in " + both(first) + ". The margin is target score minus alternative score.");
+}
+
+for (const q of contrasts.questions.filter(q => q.id.endsWith("a"))) {
+  const key = q.id.slice(0, -1);
+  $("contrast-pair").add(new Option(key + " · " + contrasts.names[q.target], key));
+}
+for (const field of ["contrast-pair", "contrast-direction", "contrast-model"]) {
+  $(field).onchange = renderContrast;
+}
+renderContrast();
