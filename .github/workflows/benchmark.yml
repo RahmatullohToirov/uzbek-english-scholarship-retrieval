@@ -28,6 +28,12 @@ jobs:
         run: |
           python -m benchmark evaluate --replay results/e5.tsv --output reproduced
           diff -ru --exclude=e5.tsv results reproduced
+      - name: Reproduce script study and verify explorer data
+        run: |
+          python -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
+          diff -ru experiments/scripts reproduced/scripts
+          python -m benchmark.demo --output reproduced/demo-data.js
+          cmp docs/demo-data.js reproduced/demo-data.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.python == '3.11'
         with:
@@ -52,6 +58,9 @@ jobs:
           python -m benchmark evaluate --e5 --output fresh
           python -m benchmark evaluate --replay fresh/e5.tsv --output check
           diff -ru --exclude=e5.tsv fresh check
+          python -m benchmark.scripts --e5 --output fresh/scripts
+          python -m benchmark.scripts --replay fresh/scripts/e5.tsv --output check/scripts
+          diff -ru fresh/scripts check/scripts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fresh-inference

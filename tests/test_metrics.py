@@ -19,7 +19,9 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(result["Hit@1"], 0)
         self.assertEqual(result["MRR@10"], 0.2)
         self.assertEqual(result["Recall@5"], 0.5)
-        self.assertAlmostEqual(result["nDCG@10"], 1 / math.log2(6) / (1 + 1 / math.log2(3)))
+        self.assertAlmostEqual(
+            result["nDCG@10"], 1 / math.log2(6) / (1 + 1 / math.log2(3))
+        )
         self.assertEqual(evaluate(scores, {11}), dict.fromkeys(METRICS, 0.0))
 
     def test_ties_match_exhaustive_permutations(self):
@@ -32,12 +34,14 @@ class MetricsTest(unittest.TestCase):
             for tie in itertools.permutations(range(before, before + 4)):
                 ranks = [before + i for i, doc in enumerate(tie, 1) if doc in positives]
                 dcg = sum(1 / math.log2(r + 1) for r in ranks if r <= 10)
-                expected.append((
-                    float(1 in ranks),
-                    1 / ranks[0] if ranks[0] <= 10 else 0,
-                    sum(r <= 5 for r in ranks) / 2,
-                    dcg / (1 + 1 / math.log2(3)),
-                ))
+                expected.append(
+                    (
+                        float(1 in ranks),
+                        1 / ranks[0] if ranks[0] <= 10 else 0,
+                        sum(r <= 5 for r in ranks) / 2,
+                        dcg / (1 + 1 / math.log2(3)),
+                    )
+                )
             for key, column in zip(METRICS, zip(*expected)):
                 self.assertAlmostEqual(actual[key], mean(column))
 
@@ -49,6 +53,10 @@ class MetricsTest(unittest.TestCase):
         self.assertAlmostEqual(result["Recall@5"], 5 / 24)
 
     def test_rejects_missing_labels_and_nonfinite_scores(self):
-        for scores, labels in [({"a": 0}, set()), ({"a": 0}, {"b"}), ({"a": math.nan}, {"a"})]:
+        for scores, labels in [
+            ({"a": 0}, set()),
+            ({"a": 0}, {"b"}),
+            ({"a": math.nan}, {"a"}),
+        ]:
             with self.assertRaises(ValueError):
                 evaluate(scores, labels)

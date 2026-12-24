@@ -16,6 +16,7 @@ class Dataset:
     queries: dict
     relevant: dict
     digest: str
+    directions: tuple = DIRECTIONS
 
 
 def _read(path, fields):
@@ -25,7 +26,9 @@ def _read(path, fields):
         if reader.fieldnames != fields.split():
             raise ValueError(f"{path}: invalid header")
         for item in reader:
-            if None in item or not all(value and value.strip() for value in item.values()):
+            if None in item or not all(
+                value and value.strip() for value in item.values()
+            ):
                 raise ValueError(f"{path}:{reader.line_num}: missing or extra field")
             key = item.pop("id")
             if key in rows:
@@ -50,5 +53,7 @@ def load(folder=DATA):
         if len(labels) != len(set(labels)) or not set(labels) <= docs.keys():
             raise ValueError(f"{key}: duplicate or unknown document id")
         relevant[key] = set(labels)
-    digest = hashlib.sha256(corpus.read_bytes() + b"\0" + intents.read_bytes()).hexdigest()
+    digest = hashlib.sha256(
+        corpus.read_bytes() + b"\0" + intents.read_bytes()
+    ).hexdigest()
     return Dataset(docs, queries, relevant, digest)

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scholarship retrieval · Uzbek &amp; English</title>
+  <meta name="description" content="Explore how changing the query language and Uzbek script affects scholarship search across 24 programs.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a class="brand" href="#explore" aria-label="Scholarship retrieval home">
+      <svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#2449cf"/>
+        <path d="M7 9h18M7 16h12M7 23h6" stroke="white" stroke-width="3.5"/>
+        <circle cx="23.5" cy="22" r="3.7" fill="#bff3cf"/>
+      </svg>
+      <strong>Scholarship retrieval</strong>
+    </a>
+    <nav aria-label="Experiment views">
+      <a id="explore-link" href="#explore">Query explorer</a>
+      <a id="study-link" href="#study">Script study</a>
+    </nav>
+    <a class="repo" href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval">GitHub ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="kicker">Uzbek &amp; English <span> / </span> Research pilot</div>
+        <h1 id="headline">Which scholarship comes first?</h1>
+      </div>
+      <p id="caption"></p>
+    </div>
+    <div class="controls">
+      <div id="question-controls">
+        <label for="question">Question</label>
+        <div class="picker">
+          <button id="prev" aria-label="Previous question">←</button>
+          <select id="question"></select>
+          <button id="next" aria-label="Next question">→</button>
+        </div>
+      </div>
+      <div id="variant-controls">
+        <span class="label" id="variant-label">Query text</span>
+        <div class="segmented" role="group" aria-labelledby="variant-label" id="variants">
+          <button data-value="en">English</button>
+          <button data-value="uz">Uzbek Latin</button>
+          <button data-value="uz-Cyrl">Cyrillic</button>
+          <button data-value="uz-converted">Converted</button>
+        </div>
+      </div>
+      <div>
+        <span class="label" id="corpus-label">Document language</span>
+        <div class="segmented" role="group" aria-labelledby="corpus-label" id="corpus">
+          <button data-value="en">English</button>
+          <button data-value="uz">Uzbek Latin</button>
+        </div>
+      </div>
+    </div>
+    <section id="explore" class="grid">
+      <div>
+        <article class="question card">
+          <div class="kicker" id="query-label"></div>
+          <h2 id="query" aria-live="polite"></h2>
+          <div id="translation"></div>
+        </article>
+        <div class="line"><h3>Compare retrievers</h3><span>nDCG@10</span></div>
+        <div id="models" role="group" aria-label="Choose retriever"></div>
+        <details class="explanation">
+          <summary>How should I read the scores?</summary>
+          <p>nDCG@10 measures how near the top the relevant programs appear. A perfect ranking scores 1. Equal scores share a rank range. Metrics average over all orders within each tie.</p>
+          <p>Word BM25 searches for shared words. Trigram BM25 matches three-character sequences. E5 small int8 ranks by the similarity of multilingual embeddings. Only the summary text is indexed.</p>
+        </details>
+      </div>
+      <article class="card ranking">
+        <div class="line"><h3 id="rank-title">Ranked programs</h3><span id="mean"></span></div>
+        <div class="judgment">
+          <div class="kicker">Pilot judgment</div>
+          <strong id="matches"></strong>
+          <p id="why"></p>
+        </div>
+        <div id="list"></div>
+        <button id="more" aria-expanded="false" aria-controls="list"></button>
+      </article>
+    </section>
+    <section id="study" hidden>
+      <div class="grid">
+        <article class="card plot">
+          <h3>Mean nDCG@10</h3>
+          <div class="legend"><span>Original Latin</span><span>Cyrillic</span><span>Converted</span></div>
+          <div id="bars"></div>
+          <p>Select any bar to inspect that condition in the explorer.</p>
+        </article>
+        <article class="notes">
+          <div class="kicker">Paired experiment</div>
+          <h2 id="finding"></h2>
+          <p id="evidence"></p>
+          <p>Both BM25 systems tie all 24 documents for every raw Cyrillic query. The expected score of 0.200 comes from averaging over ties.</p>
+          <p>The rule-based converter reconstructs 25 of the 32 original strings. For example, it maps <b lang="uz-Cyrl">Швеция</b> to <b>Shvesiya</b>, while the pilot uses <b>Shvetsiya</b>.</p>
+          <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/experiments/scripts/summary.md">Paired differences and intervals ↗</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Saved rankings · 32 paired questions · 24 programs<br>AI-authored pilot awaiting independent bilingual review. Verify funding details with the provider.</p>
+    <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/data/README.md">Dataset &amp; methods ↗</a>
+  </footer>
+  <dialog aria-labelledby="doc-title">
+    <form method="dialog"><button aria-label="Close summary">×</button></form>
+    <div id="status" class="kicker"></div><h2 id="doc-title"></h2>
+    <p id="body-en" lang="en"></p><p id="body-uz" lang="uz"></p>
+    <a id="source" target="_blank" rel="noopener noreferrer">Official program page ↗</a>
+  </dialog>
+  <noscript>This explorer needs JavaScript. The full tables are also available in the GitHub repository.</noscript>
+</body>
+</html>

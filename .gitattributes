@@ -1,1 +1,4 @@
 * text=auto eol=lf
+docs/demo-data.js linguist-generated=true
+experiments/scripts/*.tsv linguist-generated=true
+results/*.tsv linguist-generated=true

@@ -33,12 +33,17 @@ def model_files(download=False):
         if valid(target, checksum):
             continue
         if not download:
-            raise SystemExit("Missing or invalid model files. Run python -m benchmark.model_files")
+            raise SystemExit(
+                "Missing or invalid model files. Run python -m benchmark.model_files"
+            )
         target.parent.mkdir(parents=True, exist_ok=True)
         print(f"Downloading {name}", flush=True)
         with tempfile.TemporaryDirectory(dir=target.parent) as folder:
             temp = Path(folder) / "download"
-            with urllib.request.urlopen(f"{BASE}/{name}", timeout=120) as src, temp.open("wb") as dst:
+            with (
+                urllib.request.urlopen(f"{BASE}/{name}", timeout=120) as src,
+                temp.open("wb") as dst,
+            ):
                 shutil.copyfileobj(src, dst)
             if not valid(temp, checksum):
                 raise ValueError(f"Checksum mismatch for {name}")

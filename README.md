@@ -15,6 +15,17 @@ For Uzbek questions over English documents, E5 scored **0.809 nDCG@10**, compare
 
 These results describe a small, AI-authored pilot. The questions, summaries and labels await independent bilingual review. The corpus represents selected details from official program pages. Use the [source links](data/corpus.tsv) for application decisions.
 
+## What if the student types in Cyrillic?
+
+We kept the documents and labels fixed, then compared the same Uzbek questions in three forms. The last column applies simple conversion rules to the Cyrillic string, without access to the original Latin question.
+
+| E5 small int8 · nDCG@10 | Latin | Cyrillic | Converted to Latin |
+|---|---:|---:|---:|
+| Uzbek documents | 0.860 | 0.678 | 0.856 |
+| English documents | 0.809 | 0.825 | 0.817 |
+
+For Uzbek documents, conversion increased mean nDCG@10 by **0.178** (95% paired bootstrap interval 0.107 to 0.254). For English documents, the difference was inconclusive. [Read the experiment](experiments/orthography.md) or inspect the [paired results](experiments/scripts/summary.md).
+
 ## Reproduce the comparison
 
 The lexical experiments and E5 score replay require only the Python standard library. Run these commands from the repository root with Python 3.11 or later.
@@ -23,15 +34,17 @@ The lexical experiments and E5 score replay require only the Python standard lib
 git clone https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval.git
 cd uzbek-english-scholarship-retrieval
 python3 -m benchmark evaluate --replay results/e5.tsv --output reproduced
+python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
 python3 -m unittest discover -s tests -v
 ```
 
 Replay computes both BM25 variants from scratch and evaluates the saved E5 cosine scores. It checks the dataset digest, model revision, score ranges and query coverage. Omit `--replay results/e5.tsv` to run just the two lexical systems.
 
-Search the Uzbek summaries locally with the trigram index.
+The [interactive explorer](docs/index.html) works offline. Open `docs/index.html` after cloning to browse the saved rankings. To search the Uzbek summaries with your own question, run the trigram index locally.
 
 ```bash
 python3 -m benchmark search --corpus uz "Shvetsiyada magistratura kontraktini qaysi grant qoplaydi?"
+python3 -m benchmark search --corpus uz --latinize "Оксфордда магистратурага алоҳида аризасиз стипендия олиш мумкинми?"
 ```
 
 ## Run the neural model
@@ -44,10 +57,11 @@ source .venv/bin/activate
 python -m pip install --only-binary=:all: -r requirements-e5.txt
 python -m benchmark.model_files
 python -m benchmark evaluate --e5 --output fresh
+python -m benchmark.scripts --e5 --output fresh/scripts
 python -m benchmark search --system e5 --corpus en "Yaponiyada tadqiqot uchun elchixona meni tavsiya qilishi mumkinmi?"
 ```
 
-The reference scores were computed with Python 3.11 on Apple silicon. In a [second run on Ubuntu](experiments/README.md), 5 of 128 top results changed. Both saved score files reproduce their own reports offline. Keep fresh outputs separate when comparing environments. To intentionally update the checked-in results after changing the data, run `python -m benchmark evaluate --e5 --output results`.
+The reference scores were computed with Python 3.11 on Apple silicon. In a [second run on Ubuntu](experiments/README.md), 5 of 128 top results changed. Both saved score files reproduce their own reports offline. Keep fresh outputs separate when comparing environments. To update the reference snapshots together, use the same commands with `--output results` and `--output experiments/scripts`, then run `python -m benchmark.demo` to rebuild the explorer data.
 
 ## Experimental design
 
@@ -78,7 +92,7 @@ Each language direction has 32 rankings per system. Every system sees just the s
 
 ## Limitations and next experiments
 
-Short, parallel summaries and questions written from the same sources may inflate lexical overlap. The open pilot has no hidden evaluation set. A useful next experiment would collect questions independently from Uzbek speakers, have two bilingual reviewers judge each candidate, and compare Latin and Cyrillic spellings on held-out intents. See the [annotation notes](data/README.md) for correction guidelines.
+Short, parallel summaries and questions written from the same sources may inflate lexical overlap. The open pilot has no hidden evaluation set. A useful next experiment would collect questions independently from Uzbek speakers, have two bilingual reviewers judge each candidate, and test the script findings on unseen programs. See the [annotation notes](data/README.md) for correction guidelines.
 
 ## License and citation
 

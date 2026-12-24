@@ -20,7 +20,9 @@ class RetrievalTest(unittest.TestCase):
         self.assertEqual(words("‘Gʻoya’ va maʼno!"), ["g'oya", "va", "ma'no"])
 
     def test_bm25_rare_word_and_repetition(self):
-        index = BM25({"a": "student student", "b": "student grant", "c": "student course"})
+        index = BM25(
+            {"a": "student student", "b": "student grant", "c": "student course"}
+        )
         scores = index.score("student grant")
         self.assertGreater(scores["b"], scores["a"])
         self.assertEqual(scores, index.score("student grant grant"))
@@ -75,7 +77,10 @@ class ExperimentTest(unittest.TestCase):
             save_e5(path, data, scores)
             self.assertEqual(scores, load_e5(path, data))
             text = path.read_text()
-            for wrong in (text.replace(data.digest, "stale", 1), text.rsplit("\n", 2)[0]):
+            for wrong in (
+                text.replace(data.digest, "stale", 1),
+                text.rsplit("\n", 2)[0],
+            ):
                 path.write_text(wrong)
                 with self.assertRaises(ValueError):
                     load_e5(path, data)

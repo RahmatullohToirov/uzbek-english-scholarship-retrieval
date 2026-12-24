@@ -18,7 +18,7 @@ def trigrams(text):
     for word in words(text):
         padded = f"^{word}$"
         for start in range(len(padded) - 2):
-            yield padded[start:start + 3]
+            yield padded[start : start + 3]
 
 
 class BM25:
@@ -30,7 +30,9 @@ class BM25:
         self.length = {key: sum(counts.values()) for key, counts in self.counts.items()}
         self.avg = sum(self.length.values()) / len(passages) or 1
         df = Counter(term for counts in self.counts.values() for term in counts)
-        self.idf = {t: math.log1p((len(passages) - f + 0.5) / (f + 0.5)) for t, f in df.items()}
+        self.idf = {
+            t: math.log1p((len(passages) - f + 0.5) / (f + 0.5)) for t, f in df.items()
+        }
 
     def score(self, text):
         terms = sorted(set(self.tokenize(text)) & self.idf.keys())
@@ -53,7 +55,9 @@ class E5:
             import onnxruntime as ort
             from tokenizers import Tokenizer
         except ImportError as error:
-            raise SystemExit("Install dependencies from requirements-e5.txt first.") from error
+            raise SystemExit(
+                "Install dependencies from requirements-e5.txt first."
+            ) from error
 
         from .model_files import model_files
 

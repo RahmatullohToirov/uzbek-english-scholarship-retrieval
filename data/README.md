@@ -6,8 +6,9 @@
 |---|---|---|
 | [corpus.tsv](corpus.tsv) | 24 programs | Stable `id`, display `name`, parallel `en` and `uz` bodies, official `source` URL |
 | [intents.tsv](intents.tsv) | 32 information needs | Stable `id`, paired `en` and `uz` questions, comma-separated `relevant` IDs and a short English `rationale` |
+| [uz-cyrl.tsv](uz-cyrl.tsv) | 32 controlled variants | Matching intent `id` and Uzbek Cyrillic `uz-Cyrl` question |
 
-Both files are UTF-8 TSV with a header. Search only the body in the chosen language. Names, URLs, IDs, rationales, other-language text and labels are withheld from scoring. Public metadata may be used for display. All four directions use the same program IDs and relevance sets.
+All three files are UTF-8 TSV with a header. Search only the body in the chosen language. Names, URLs, IDs, rationales, other-language text and labels are withheld from scoring. Public metadata may be used for display. All four directions use the same program IDs and relevance sets.
 
 ## How the pilot was built
 
@@ -23,7 +24,7 @@ For example, q25 asks for Oxford postgraduate fee support. [Clarendon](https://w
 
 ## Interpreting the scores
 
-This is a single open evaluation set. The 64 question strings express 32 paired intents. There is no training split or hidden test set. Avoid tuning on these judgments and reporting the result as independent evaluation. The close relationship between questions and summaries may favor surface matches. Uzbek is limited to Latin script. Shared institution names, transliterations and differences in morphology can affect comparisons.
+This is a single open evaluation set. The 64 base strings and 32 Cyrillic variants express 32 paired intents. There is no training split or hidden test set. Avoid tuning on these judgments and reporting the result as independent evaluation. The close relationship between questions and summaries may favor surface matches. Uzbek documents use Latin script. The [script study](../experiments/orthography.md) varies query script only. Shared institution names, transliterations and differences in morphology can affect comparisons.
 
 The per-intent bootstrap conditions on this particular corpus. It cannot address source selection, translation bias or annotation uncertainty.
 
