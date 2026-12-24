@@ -1,35 +1,40 @@
-# Dataset card · pilot
+# Dataset card · Pilot 2
 
-**Task** — Given a scholarship question, rank a fixed collection of program summaries in the requested language. Relevance means the summary contains evidence for the question. Eligibility, award amounts and application deadlines are outside this task.
+**Task** — Rank scholarship summaries for an English or Uzbek question. A positive label means that the supplied summary supports the key conditions in the question. The benchmark does not determine whether a student qualifies for funding.
 
-| File | Unit | Fields |
-|---|---|---|
-| [corpus.tsv](corpus.tsv) | 24 programs | Stable `id`, display `name`, parallel `en` and `uz` bodies, official `source` URL |
-| [intents.tsv](intents.tsv) | 32 information needs | Stable `id`, paired `en` and `uz` questions, comma-separated `relevant` IDs and a short English `rationale` |
-| [uz-cyrl.tsv](uz-cyrl.tsv) | 32 controlled variants | Matching intent `id` and Uzbek Cyrillic `uz-Cyrl` question |
+[Browse all sources](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) · [First pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/tag/v0.1.0-pilot.1) · [Compare editions](../experiments/growth.md)
 
-All three files are UTF-8 TSV with a header. Search only the body in the chosen language. Names, URLs, IDs, rationales, other-language text and labels are withheld from scoring. Public metadata may be used for display. All four directions use the same program IDs and relevance sets.
+| UTF-8 TSV | Records | Contents |
+|---|---:|---|
+| [corpus.tsv](corpus.tsv) | 72 | Program ID, display name, parallel English and Uzbek summaries, official source URL |
+| [sources.tsv](sources.tsv) | 72 | Same program ID, study destination, source publisher, date checked and first edition containing that record |
+| [intents.tsv](intents.tsv) | 96 | Intent ID, English and Uzbek questions, all positive IDs and the label rationale |
+| [uz-cyrl.tsv](uz-cyrl.tsv) | 96 | Same intent ID and paired Uzbek Cyrillic question |
 
-## How the pilot was built
+Only the selected question and summary bodies enter the retrieval systems. Metadata, display names, URLs, rationales, other-language versions and answers are excluded. A university may still appear by name in the text. Destination is a browsing aid. Regional and multi-country programs have broader destination labels.
 
-The pilot uses public scholarship descriptions consulted on 24 December 2026. Each record links to its own source. The two summaries are original short paraphrases of selected details. They omit many requirements, and providers may revise their pages. Check the linked provider before acting on any funding information.
+## Selection and source use
 
-An AI assistant drafted the summaries, paired queries, labels and rationales from those sources. The questions are synthetic. No student logs, applications or private records were used. There has been no independent bilingual review. The programs are a convenience sample, weighted toward international graduate study. A few undergraduate awards serve as plausible distractors.
+The pilot uses public government, funding agency and university pages consulted on 24 December 2026. Each record links to the provider or a participating institution. The date indicates when the source was consulted. It does not indicate that applications are open. Funding terms, award amounts and deadlines can change. Consult the linked provider for any application decision.
 
-- **q01–q24** each ask about a combination of features associated with a single record. Every document has a targeted question.
-- **q25–q32** each have two intended matches. Both are relevant. Returning either one first earns a Hit@1, while retrieving only one in the first five earns 0.5 Recall@5.
-- An unlisted document gets zero gain. That is a closed-corpus labeling decision. A provider could satisfy the request in the real world even if the summary omits the supporting evidence.
+Pilot 2 adds 48 programs to the original 24. Selection prioritized Central Asian study routes, AI and engineering, geographic variety, and alternatives with similar wording but different conditions. This is a convenience sample. It includes graduate awards, a few foundation and undergraduate routes, short exchanges, scholarships for specific subject areas and broader funding schemes. A specific course and its wider funding family can both appear if the summaries answer different questions.
 
-For example, q25 asks for Oxford postgraduate fee support. [Clarendon](https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants) and [Rhodes](https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/) are labeled relevant. [Reach Oxford](https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships/reach-oxford) shares the location and funding language but targets undergraduate study.
+Examples include the [WIUT foundation award](https://www.wiut.uz/scholarship), [OSCE Academy in Bishkek](https://osce-academy.net/admission-2/apply-to-ma-in-economic-governance-and-development/), [MBZUAI graduate funding](https://mbzuai.ac.ae/admissions/fees-funding-and-scholarships) and [AIMS AI for Science](https://ai.aims.ac.za/faq). The [EMAI record](https://www.upf.edu/web/emai/scholarships-fees/) specifies the 2027–29 cohort because its tuition waiver differs from the regular scholarship.
 
-## Interpreting the scores
+An AI assistant prepared short bilingual paraphrases, synthetic questions, Cyrillic renderings and preliminary relevance judgments. No student logs or private applications were used. Independent bilingual review is outstanding. The [review toolkit](../CONTRIBUTING.md#independent-bilingual-review) hides model rankings and suggested answers from reviewers.
 
-This is a single open evaluation set. The 64 base strings and 32 Cyrillic variants express 32 paired intents. There is no training split or hidden test set. Avoid tuning on these judgments and reporting the result as independent evaluation. The close relationship between questions and summaries may favor surface matches. Uzbek documents use Latin script. The [script study](../experiments/orthography.md) varies query script only. Shared institution names, transliterations and differences in morphology can affect comparisons.
+## Judgment rules
 
-The per-intent bootstrap conditions on this particular corpus. It cannot address source selection, translation bias or annotation uncertainty.
+There are **126 positive pairs** among 6,912 possible intent–program pairs. Each language direction and script variant shares the same labels. An unlisted program receives zero gain. Missing evidence in a short summary does not rule out support in the real program.
 
-## Corrections and extensions
+- **q01–q24 and q33–q80** each target one program. Every program has a targeted query.
+- **q25–q32 and q81–q96** are broader questions. Nineteen have two positives, four have three, and one has four.
+- All 32 original questions and all 24 original document bodies are preserved. Two relevance sets expanded. **q25** now includes Pershing Square and Weidenfeld-Hoffmann alongside Clarendon and Rhodes for Oxford graduate fees. The undergraduate Reach award remains excluded. **q28** adds KAUST because the fellowship explicitly mentions visa costs.
 
-For a factual correction, cite the official program page and update both language fields. For a label correction, explain which phrase in the summary supports the change. Keep existing IDs stable. When data changes, regenerate all reports with fresh inference. The score file includes a digest of both TSV inputs to prevent accidental comparison with outdated labels.
+The 96 information needs have 288 authored strings across English, Uzbek Latin and Uzbek Cyrillic. The [script experiment](../experiments/orthography.md) also creates a deterministic Latin conversion of each Cyrillic query. These are repeated measurements of the same needs. The benchmark has no separate training or hidden test set.
 
-Original project files are distributed under the [MIT license](../LICENSE). Provider pages, program names and third-party model files retain their respective terms.
+## Corrections
+
+For a factual correction, cite the program page and update both summaries. For a label correction, identify supporting text and review similar candidates across the corpus. Keep existing IDs stable. Recompute all reports when inputs change. Score files check digests of the retrieval inputs. Catalog metadata is validated separately.
+
+Original project files use the [MIT license](../LICENSE). Provider websites, program names and third-party model files retain their respective terms.

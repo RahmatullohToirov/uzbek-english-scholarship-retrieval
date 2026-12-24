@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scholarship retrieval · Uzbek &amp; English</title>
-  <meta name="description" content="Explore how changing the query language and Uzbek script affects scholarship search across 24 programs.">
+  <meta name="description" content="Explore how changing the query language and Uzbek script affects scholarship search using official program summaries.">
   <link rel="stylesheet" href="style.css">
   <script defer src="demo-data.js"></script>
   <script defer src="app.js"></script>
@@ -22,6 +22,7 @@
     <nav aria-label="Experiment views">
       <a id="explore-link" href="#explore">Query explorer</a>
       <a id="study-link" href="#study">Script study</a>
+      <a id="sources-link" href="#sources">Sources</a>
     </nav>
     <a class="repo" href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval">GitHub ↗</a>
   </div></header>
@@ -33,7 +34,7 @@
       </div>
       <p id="caption"></p>
     </div>
-    <div class="controls">
+    <div class="controls" id="controls">
       <div id="question-controls">
         <label for="question">Question</label>
         <div class="picker">
@@ -97,21 +98,38 @@
           <div class="kicker">Paired experiment</div>
           <h2 id="finding"></h2>
           <p id="evidence"></p>
-          <p>Both BM25 systems tie all 24 documents for every raw Cyrillic query. The expected score of 0.200 comes from averaging over ties.</p>
-          <p>The rule-based converter reconstructs 25 of the 32 original strings. For example, it maps <b lang="uz-Cyrl">Швеция</b> to <b>Shvesiya</b>, while the pilot uses <b>Shvetsiya</b>.</p>
+          <p id="ties"></p>
+          <p>The rule-based converter reconstructs <span id="exact"></span> of the <span id="total"></span> original strings. For example, it maps <b lang="uz-Cyrl">Швеция</b> to <b>Shvesiya</b>, while the pilot uses <b>Shvetsiya</b>.</p>
           <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/experiments/scripts/summary.md">Paired differences and intervals ↗</a>
         </article>
       </div>
     </section>
+    <section id="sources" hidden>
+      <div class="filters">
+        <label for="search-source">Search in English or Uzbek
+          <input id="search-source" type="search" placeholder="Try Uzbekistan, AI or magistratura">
+        </label>
+        <label for="destination">Study destination
+          <select id="destination"><option value="">All destinations</option></select>
+        </label>
+        <label for="edition">Added in
+          <select id="edition"><option value="">Both pilots</option><option value="2">Pilot 2</option><option value="1">Pilot 1</option></select>
+        </label>
+        <button id="clear">Clear filters</button>
+      </div>
+      <div class="line"><h3 id="source-count" aria-live="polite"></h3><span>Alphabetical by program name</span></div>
+      <div id="catalog"></div>
+    </section>
   </main>
   <footer class="wrap">
-    <p>Saved rankings · 32 paired questions · 24 programs<br>AI-authored pilot awaiting independent bilingual review. Verify funding details with the provider.</p>
+    <p>Saved rankings · <span id="counts"></span><br>AI-authored pilot awaiting independent bilingual review. Verify funding details with the provider.</p>
     <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/data/README.md">Dataset &amp; methods ↗</a>
   </footer>
   <dialog aria-labelledby="doc-title">
     <form method="dialog"><button aria-label="Close summary">×</button></form>
     <div id="status" class="kicker"></div><h2 id="doc-title"></h2>
     <p id="body-en" lang="en"></p><p id="body-uz" lang="uz"></p>
+    <p id="publisher"></p>
     <a id="source" target="_blank" rel="noopener noreferrer">Official program page ↗</a>
   </dialog>
   <noscript>This explorer needs JavaScript. The full tables are also available in the GitHub repository.</noscript>

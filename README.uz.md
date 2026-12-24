@@ -2,13 +2,15 @@
 
 [Interaktiv tajriba](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/uz/0) · [English](README.md) · [Maʼlumotlar](data/README.md) · [Natijalar](results/summary.md)
 
-Oʻzbek tilida berilgan savolga ingliz tilidagi stipendiya tavsiflaridan mos javob topish qanchalik oson? Ushbu tajriba 24 ta dastur va ikki tilda yozilgan 32 ta savol asosida uchta qidiruv usulini solishtiradi. Savol va tavsif tillari alohida tanlanadi.
+Oʻzbek tilida berilgan savolga ingliz tilidagi stipendiya tavsiflaridan mos javob topish qanchalik oson? Ushbu tajriba 72 ta dastur va ikki tilda yozilgan 96 ta savol asosida uchta qidiruv usulini solishtiradi. Savol va tavsif tillari alohida tanlanadi.
 
-**Dastlabki natija.** Oʻzbekcha savollar va inglizcha tavsiflarda E5 modeli nDCG@10 boʻyicha 0,809 ball oldi. Har ikki matn oʻzbekcha boʻlganda uchta belgidan iborat ketma-ketliklar bilan ishlaydigan BM25 usuli eng yuqori natijani koʻrsatdi (0,972).
+**Dastlabki natija.** Oʻzbekcha savollar va inglizcha tavsiflarda E5 modeli nDCG@10 boʻyicha 0,763 ball oldi. Har ikki matn oʻzbekcha boʻlganda uchta belgidan iborat ketma-ketliklar bilan ishlaydigan BM25 usuli eng yuqori natijani koʻrsatdi (0,957).
+
+[Rasmiy manbalar roʻyxati](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) orqali dasturlarni mamlakat, nom yoki mavzu boʻyicha topish mumkin. Ikkinchi toʻplamga 48 ta dastur va 64 ta savol qoʻshildi. Dastlabki 30 ta savol boʻyicha [alohida solishtirish](experiments/growth.md) ham bor.
 
 ## Yozuvni oʻzgartirsak, natija qanday boʻladi?
 
-Oʻzbekcha tavsiflar lotin yozuvida qoldi. Bir xil savollar kirill yozuvida berilganda E5 natijasi 0,860 dan 0,678 ga tushdi. Savollar oddiy qoidalar yordamida yana lotin yozuviga oʻgirilganda natija 0,856 ga yetdi. Inglizcha tavsiflarda esa biror yozuvning ustunligini aniqlash uchun dalil yetarli boʻlmadi.
+Oʻzbekcha tavsiflar lotin yozuvida qoldi. Bir xil savollar kirill yozuvida berilganda E5 natijasi 0,826 dan 0,583 ga tushdi. Savollar oddiy qoidalar yordamida yana lotin yozuviga oʻgirilganda natija 0,825 ga yetdi. Inglizcha tavsiflarda ham kirilldan lotinga oʻgirish natijani 0,646 dan 0,764 ga oshirdi. Bu natijalar faqat ushbu savollar toʻplamiga tegishli.
 
 [Natijalarni solishtirish](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) · [Tajriba tafsilotlari](experiments/orthography.md) · [Barcha natijalar](experiments/scripts/summary.md)
 

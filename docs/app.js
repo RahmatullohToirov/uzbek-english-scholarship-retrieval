@@ -1,6 +1,6 @@
 "use strict";
 
-const {questions, models, runs, docs} = benchmark;
+const {questions, models, runs, docs, sources} = benchmark;
 const keys = Object.keys(questions);
 const variants = {en: "English", uz: "Uzbek Latin", "uz-Cyrl": "Uzbek Cyrillic", "uz-converted": "Converted to Latin"};
 const conditions = ["uz", "uz-Cyrl", "uz-converted"];
@@ -18,7 +18,7 @@ let expanded = false;
 function readState() {
   const [tab, id, query, corpus, retriever] = location.hash.slice(1).split("/");
   return {
-    tab: tab === "study" ? "study" : "explore",
+    tab: ["study","sources"].includes(tab) ? tab : "explore",
     id: keys.includes(id) ? id : "q02",
     query: Object.hasOwn(variants, query) ? query : "uz",
     corpus: corpus === "uz" ? "uz" : "en",
@@ -45,7 +45,9 @@ function scale(value) {
 function showDocument(key) {
   const doc = docs[key];
   const positive = questions[state.id].labels.includes(key);
-  text("status", positive ? "Labeled relevant" : "Outside the pilot relevance set");
+  const meta = sources[key];
+  text("publisher", meta.publisher + " · Source checked " + meta.checked);
+  text("status", state.tab === "sources" ? meta.destination : positive ? "Labeled relevant" : "Outside the pilot relevance set");
   text("doc-title", doc.name);
   text("body-en", doc.en);
   text("body-uz", doc.uz);
@@ -72,11 +74,11 @@ function renderRanking() {
   for (const group of groups) {
     const last = start + group.length - 1;
     const rank = group.length === 1 ? String(start) : start + "–" + last;
+    if (!expanded && start > 5) break;
     if (!expanded && group.length > 1 && last > 5) {
       if (!allTied) list.append(part("p", group.length + " programs share ranks " + rank + ".", "tie"));
       break;
     }
-    if (!expanded && start > 5) break;
     for (const key of group) {
       const row = part("button", "", "doc");
       row.append(part("span", rank, "rank"), part("span", docs[key].name));
@@ -128,29 +130,89 @@ function renderStudy() {
     }
     $("bars").append(part("h4", model), block);
   }
-  const uz = corpus === "uz";
-  text("finding", uz ? "Converting Cyrillic back to Latin helped E5 find Uzbek summaries." :
-    "English summaries showed no clear advantage for either Uzbek script.");
-  text("evidence", uz ?
-    "E5 fell from 0.860 to 0.678 with Cyrillic questions. The converter brought it back to 0.856. The paired change after conversion was +0.178, with a 95% bootstrap interval of +0.107 to +0.254." :
-    "E5 scored 0.809 with Latin and 0.825 with Cyrillic. The 95% paired bootstrap interval for the difference spans zero (−0.072 to +0.104). This pilot cannot resolve a small effect.");
+  const [original, raw, restored] = conditions.map(query => runs[query + "/" + corpus][models[0]].mean.toFixed(3));
+  const [delta, low, high] = benchmark.changes[corpus];
+  const label = corpus === "uz" ? "Uzbek" : "English";
+  text("finding", "E5 scored " + raw + " with Cyrillic questions and " + restored + " after conversion.");
+  text("evidence", "With " + label + " summaries, the original Latin questions scored " + original +
+    ". The paired change from Cyrillic to converted input was " + delta.toFixed(3) +
+    ", with a 95% bootstrap interval of " + low.toFixed(3) + " to " + high.toFixed(3) + ".");
+  const lexical = runs["uz-Cyrl/" + corpus][models[1]];
+  text("ties", "Both BM25 systems tie all " + Object.keys(docs).length +
+    " documents for every raw Cyrillic query. The expected score of " +
+    lexical.mean.toFixed(3) + " comes from averaging over ties.");
+  text("exact", benchmark.exact);
+  text("total", keys.length);
 }
+
+const normalize = value => value.normalize("NFC").toLowerCase().replace(/[‘’ʻʼ`']/g, "");
+const sortedKeys = Object.keys(docs).sort((a,b) => docs[a].name.localeCompare(docs[b].name, "en"));
+const searchable = {};
+for (const key of sortedKeys) {
+  const {name, en, uz} = docs[key];
+  searchable[key] = normalize([name, en, uz, sources[key].publisher, sources[key].destination].join(" "));
+}
+for (const name of [...new Set(Object.values(sources).map(x => x.destination))].sort()) {
+  $("destination").add(new Option(name, name));
+}
+function renderSources() {
+  const words = normalize($("search-source").value).trim().split(/\s+/);
+  const location = $("destination").value;
+  const edition = $("edition").value;
+  const rows = sortedKeys.filter(key =>
+    (!location || sources[key].destination === location) &&
+    (!edition || sources[key].edition === edition) &&
+    words.every(word => searchable[key].includes(word)));
+  const catalog = $("catalog");
+  catalog.replaceChildren();
+  text("source-count", rows.length + " of " + sortedKeys.length + " programs");
+  if (!rows.length) catalog.append(part("p", "No matching programs. Try fewer words or clear the filters."));
+  for (const key of rows) {
+    const meta = sources[key];
+    const block = part("article", "", "card program");
+    const more = part("button", "Read both summaries");
+    more.onclick = () => showDocument(key);
+    const source = part("a", "Official source ↗");
+    source.href = docs[key].source;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    const foot = part("div", "", "line");
+    foot.append(more, source);
+    block.append(part("div", meta.destination + " · Pilot " + meta.edition, "kicker"),
+      part("h3", docs[key].name), part("p", meta.publisher), foot);
+    catalog.append(block);
+  }
+}
+for (const name of ["search-source", "destination", "edition"]) $(name).oninput = renderSources;
+$("clear").onclick = () => {
+  for (const name of ["search-source", "destination", "edition"]) $(name).value = "";
+  renderSources();
+  $("search-source").focus();
+};
+text("counts", keys.length + " paired questions · " + sortedKeys.length + " programs");
 
 function render() {
   state = readState();
   expanded = false;
   const study = state.tab === "study";
-  for (const tab of ["study", "explore"]) {
+  for (const tab of ["study", "explore", "sources"]) {
     $(tab).hidden = state.tab !== tab;
     const anchor = $(tab + "-link");
     anchor.href = link({tab});
     if (state.tab === tab) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");
   }
+  $("controls").hidden = state.tab === "sources";
+  if (state.tab === "sources") {
+    text("headline", "Scholarship sources");
+    text("caption", "Browse the programs behind the benchmark. Check the official pages for current terms and deadlines.");
+    renderSources();
+    return;
+  }
   $("question-controls").hidden = $("variant-controls").hidden = study;
   text("headline", study ? "Does the script matter?" : "Which scholarship comes first?");
   text("caption", study ?
-    "The same 32 questions, written in Latin and Cyrillic. Only the query text changes within each comparison." :
+    "The same " + keys.length + " questions, written in Latin and Cyrillic. Only the query text changes within each comparison." :
     "Compare three retrieval methods on the same question. Select a program to read both summaries.");
   for (const [group, key] of [["variants", "query"], ["corpus", "corpus"]]) {
     for (const btn of $(group).children) btn.setAttribute("aria-pressed", state[key] === btn.dataset.value);

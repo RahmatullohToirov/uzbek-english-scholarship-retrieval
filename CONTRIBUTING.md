@@ -42,7 +42,7 @@ scores = {
 python3 -m benchmark.exchange score reproduced/uz-en reproduced/uz-en/scores.json
 ```
 
-The scorer requires all 32 × 24 finite scores, including zeros. It rejects missing, duplicate or extra keys. This preserves ties and avoids treating omitted candidates as calibrated negatives. The scorer checks the condition manifest against the local dataset. It cannot verify which inputs a third-party model actually used.
+The scorer requires all 96 × 72 finite scores, including zeros. It rejects missing, duplicate or extra keys. This preserves ties and avoids treating omitted candidates as calibrated negatives. The scorer checks the condition manifest against the local dataset. It cannot verify which inputs a third-party model actually used.
 
 For a comparison, report the exact revision, inference settings, query and corpus languages, preprocessing, any training or tuning exposure, and at least one failure case. Keep other-language fields and answers out of model inputs. For a translation-based system, document the translation model and use only the selected query as its input.
 
@@ -50,11 +50,11 @@ For a comparison, report the exact revision, inference settings, query and corpu
 
 **Status** — No independent review results are included. The following procedure generates empty forms. Test fixtures are synthetic and excluded from research results.
 
-A coordinator can prepare two shuffled packets for the same small batch. The example contains four questions and 24 candidates each. Omit `--ids` to include all 768 question–program pairs.
+A coordinator can prepare two shuffled packets for the same small batch. The example contains four questions and 72 candidates each. For a shorter session, start with one question. Omit `--ids` to include all 6,912 question–program pairs.
 
 ```bash
-python3 -m benchmark.review make .reviews/reviewer-a.html --ids q02 q16 q25 q28 --seed 17
-python3 -m benchmark.review make .reviews/reviewer-b.html --ids q02 q16 q25 q28 --seed 53
+python3 -m benchmark.review make .reviews/pilot2-a.html --ids q25 q33 q39 q81 --seed 17
+python3 -m benchmark.review make .reviews/pilot2-b.html --ids q25 q33 q39 q81 --seed 53
 ```
 
 1. Give one file to each independent reader fluent in English and both Uzbek scripts. The HTML opens offline. It contains paired text and opaque row IDs. It omits the program display names, source links, pilot labels, rationales and retrieval rankings. Some program details remain identifiable in the summaries.

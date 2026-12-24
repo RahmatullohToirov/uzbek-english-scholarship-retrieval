@@ -1,54 +1,43 @@
 # Does Uzbek query script change the ranking?
 
-A student might type **Оксфордда** while a scholarship summary contains **Oksfordda** or **Oxford**. If the documents and intent stay fixed, how much of the retrieval result depends on script?
+A student might type **Оксфордда** while a scholarship summary contains **Oksfordda** or **Oxford**. The study holds the documents and search intent fixed while varying query script.
+
+[Interactive comparison](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) · [All results](scripts/summary.md) · [Per-intent scores](scripts/per-query.tsv)
 
 ## Protocol
 
-1. Start with the 32 original Uzbek questions. Use one [Cyrillic rendering](../data/uz-cyrl.tsv) per intent. These are AI-authored paired variants, awaiting independent review.
-2. Convert each Cyrillic string to Latin with a [small deterministic converter](../benchmark/orthography.py). The converter receives only the input string. It has no access to the original wording, candidate documents or labels.
-3. Rank the same 24 summaries for each of the three inputs. Repeat with English summaries and Latin-script Uzbek summaries. The same E5 model, lexical indexes, retrieval settings and relevance IDs apply within each comparison.
-4. Measure nDCG@10 per question. Resample paired differences over the original 32 intent IDs with replacement, holding the corpus fixed. Report the mean and a 95% percentile bootstrap interval using 5,000 draws and seed 42.
+1. Pair the 96 original Uzbek questions with [Cyrillic renderings](../data/uz-cyrl.tsv). These AI-authored variants await independent review.
+2. Convert each Cyrillic string to Latin with a [deterministic converter](../benchmark/orthography.py). The converter receives only that string. It cannot inspect the original wording, candidate documents or labels.
+3. Rank the same 72 programs for each input over English and Latin-script Uzbek summaries. All conditions share judgment IDs, retrieval settings and models.
+4. Compare nDCG@10 within each intent. Report mean differences using unrounded scores with 95% percentile bootstrap intervals over intent IDs (5,000 draws with replacement, seed 42).
 
-There are 576 rankings (32 intents × 3 query forms × 2 document languages × 3 retrievers). Only 32 distinct information needs contribute evidence.
+There are 1,728 rankings in the script study (96 intents × 3 forms × 2 document languages × 3 retrievers). Only 96 distinct information needs contribute evidence.
 
-## What changed?
+## E5 results on the reference Mac
 
-| E5 comparison | Uzbek documents | English documents |
+| Comparison | Uzbek documents | English documents |
 |---|---:|---:|
-| Cyrillic minus original Latin | −0.182 [−0.259, −0.109] | +0.015 [−0.072, +0.104] |
-| Converted minus Cyrillic | +0.178 [+0.107, +0.254] | −0.007 [−0.099, +0.078] |
+| Cyrillic minus original Latin | −0.243 [−0.300, −0.188] | −0.117 [−0.182, −0.051] |
+| Converted minus Cyrillic | +0.241 [+0.187, +0.299] | +0.118 [+0.053, +0.183] |
 
-For Uzbek documents, E5 lost ranking quality on Cyrillic input and regained most of it after conversion. For English documents, both intervals include zero. These data cannot distinguish a small script advantage in that direction. Deltas use unrounded per-intent scores.
+For each document language, E5 scored lower with raw Cyrillic than with original Latin. The converter recovered most of the loss. Both lexical systems tied all 72 programs for every raw Cyrillic question. The score of 0.067 is the expected nDCG@10 over all tie orderings.
 
-The lexical baselines had no matching features for any raw Cyrillic query. Their shared score of 0.200 is the average expected nDCG@10 under a uniform random ordering of all 24 programs. The same rule for [ties](../benchmark/metrics.py) applies in every condition.
+**Why the earlier result changed.** The [first pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/v0.1.0-pilot.1/experiments/orthography.md) could not distinguish a script advantage over English documents. In the expanded pool, the original 32 questions still show little difference (−0.008). The new 64 show a larger decrease (−0.171). The [matched analysis](growth.md) separates these cohorts. Their wording and subject matter differ, so the contrast alone cannot identify a cause.
 
-**A failure worth checking.** In q02, E5 selected the relevant Clarendon award for Latin Uzbek over Uzbek summaries. Switching only the script moved the undergraduate Reach Oxford award ahead of it. Compare the degree and study-mode constraints in the [question](../data/intents.tsv) with the [two documents](../data/corpus.tsv).
+## Limitations
 
-## Second environment
+The converter reproduces 87 of the 96 Latin questions exactly. In those cases deterministic score recovery follows directly from identical input. It maps ц to s, so Швеция becomes Shvesiya while the pilot uses Shvetsiya. The experiment measures sensitivity to controlled spellings. It cannot establish how well this converter would work on independently collected student requests.
 
-A [separate Ubuntu run](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/runs/51589865526) used the same questions and model. Against Uzbek documents, E5 scored 0.859 for original Latin, 0.649 for Cyrillic and 0.855 for converted input. The gain from conversion was +0.206 [0.135, 0.281]. Against English documents the paired interval again included zero. This run checks sensitivity to the execution environment. It adds no new questions.
+The intervals are exploratory and unadjusted for multiple comparisons. The sample excludes mixed-script questions, informal spelling and Cyrillic documents. A follow-up should collect natural questions and evaluate unseen programs.
 
-Replay the [Ubuntu scores](scripts-ubuntu.tsv) from the repository root with `python3 -m benchmark.scripts --replay experiments/scripts-ubuntu.tsv`.
-
-## Limits of the intervention
-
-This conversion baseline maps Cyrillic letters and a few context-sensitive patterns, including word-initial е. It maps ц to s, so Швеция becomes Shvesiya while the paired Latin string uses Shvetsiya. The converted wording matches the original exactly in 25 of 32 cases. Recovery on those 25 is expected with a deterministic scorer. The experiment measures sensitivity to these spellings. It cannot establish how a production transliterator will perform on independently collected requests.
-
-The comparison is exploratory. The intervals do not adjust for multiple comparisons. Queries were created from the same sources as the corpus, and the sample excludes mixed-script input, informal spelling and Cyrillic documents. A follow-up should collect naturally written questions in both scripts and evaluate on unseen programs.
-
-For background on Uzbek transliteration as a separate prediction task, see [Uzbek Cyrillic-Latin-Cyrillic Machine Transliteration](https://arxiv.org/abs/2101.05162). This experiment uses a rule baseline and measures downstream retrieval.
+For background on Uzbek transliteration as a separate prediction task, see [Uzbek Cyrillic-Latin-Cyrillic Machine Transliteration](https://arxiv.org/abs/2101.05162).
 
 ## Reproduce
 
 ```bash
 python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
 diff -ru experiments/scripts reproduced/scripts
+python3 -m benchmark.growth
 ```
 
-After [setting up E5](../README.md#run-the-neural-model), recompute all three conditions in one environment.
-
-```bash
-python -m benchmark.scripts --e5 --output fresh/scripts
-```
-
-[Full results](scripts/summary.md) · [Per-intent results](scripts/per-query.tsv) · [Neural scores](scripts/e5.tsv)
+After [setting up E5](../README.md#run-the-neural-model), recompute all conditions in one environment with `python -m benchmark.scripts --e5 --output fresh/scripts`.

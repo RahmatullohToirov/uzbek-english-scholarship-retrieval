@@ -1,4 +1,14 @@
-# Replaying E5 across two environments
+# Experiments
+
+## Pilot 2 · 72 programs
+
+- [Base retrieval results](../results/summary.md) cover the four English and Uzbek directions.
+- [Script study](orthography.md) compares Latin, Cyrillic and automatic conversion.
+- [Corpus growth](growth.md) separates the larger candidate pool from the new question mix.
+
+## Pilot 1 · 24 programs
+
+The following results and Ubuntu files belong to the [original release](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/tree/v0.1.0-pilot.1). Use that revision to reproduce the historical comparison. The expanded corpus has different inputs and digests.
 
 Two runs of the quantized model agreed on the first result for **123 of 128** query and language combinations. Both used the same data, model files, Python 3.11 and pinned inference dependencies at [34f5def](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/commit/34f5def99c3f0ee8dd8847c42d6932c4c3b4715f). The first ran locally on macOS with Apple silicon. The second used the [GitHub-hosted Ubuntu runner](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/runs/51587986472/job/159446038828).
 
@@ -23,7 +33,7 @@ The lexical metrics matched at report precision. E5 remained the strongest cross
 
 ## Verify the comparison
 
-From the project root, replay the [Mac](../results/e5.tsv) and [Ubuntu](e5-ubuntu.tsv) score matrices. No model download is needed.
+From a checkout of `v0.1.0-pilot.1`, replay the [Mac](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/v0.1.0-pilot.1/results/e5.tsv) and [Ubuntu](e5-ubuntu.tsv) score matrices. No model download is needed.
 
 ```bash
 python3 -m benchmark evaluate --replay results/e5.tsv

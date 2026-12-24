@@ -3,6 +3,8 @@
 import csv
 import hashlib
 from dataclasses import dataclass
+from datetime import date
+from urllib.parse import urlsplit
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -57,3 +59,23 @@ def load(folder=DATA):
         corpus.read_bytes() + b"\0" + intents.read_bytes()
     ).hexdigest()
     return Dataset(docs, queries, relevant, digest)
+
+
+def source_catalog(data, path=DATA / "sources.tsv"):
+    """Display-only metadata. Source names and dates never enter the retrievers."""
+    catalog = _read(path, "id destination publisher checked edition")
+    if catalog.keys() != data.docs.keys():
+        raise ValueError("Source catalog and document IDs must match")
+    seen = set()
+    for key, meta in catalog.items():
+        if meta["edition"] not in {"1", "2"}:
+            raise ValueError(f"{key}: invalid edition")
+        date.fromisoformat(meta["checked"])
+        url = urlsplit(data.docs[key]["source"])
+        if url.scheme != "https" or not url.hostname or url.username or url.password:
+            raise ValueError(f"{key}: invalid source URL")
+        canonical = url._replace(fragment="").geturl().rstrip("/")
+        if canonical in seen:
+            raise ValueError(f"{key}: duplicate program source")
+        seen.add(canonical)
+    return catalog

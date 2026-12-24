@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 from statistics import fmean
 
-from .data import DATA, load
+from .data import DATA, load, source_catalog
 from .experiment import DENSE, LEXICAL, load_e5, rankings
 from .metrics import evaluate, score_groups
-from .orthography import script_data
+from .orthography import CYRILLIC, RESTORED, script_data
+from .report import paired_interval
 
 ROOT = DATA.parent
 
@@ -30,6 +31,14 @@ def build():
                 "groups": score_groups(values),
                 "ndcg": evaluate(values, data.relevant[key])["nDCG@10"],
             }
+    changes = {}
+    for doc_lang in ("en", "uz"):
+        cyrl = runs[f"{CYRILLIC}/{doc_lang}"][DENSE]["items"]
+        converted = runs[f"{RESTORED}/{doc_lang}"][DENSE]["items"]
+        deltas = [converted[key]["ndcg"] - cyrl[key]["ndcg"] for key in cyrl]
+        changes[doc_lang] = [
+            round(x, 6) for x in (fmean(deltas), *paired_interval(deltas))
+        ]
     for direction in runs.values():
         for model in direction.values():
             rows = model["items"].values()
@@ -38,6 +47,9 @@ def build():
                 row["ndcg"] = round(row["ndcg"], 6)
     return {
         "docs": pilot.docs,
+        "sources": source_catalog(pilot),
+        "changes": changes,
+        "exact": sum(q["uz"] == q[RESTORED] for q in extended.queries.values()),
         "questions": {
             key: {**value, "labels": sorted(pilot.relevant[key])}
             for key, value in extended.queries.items()

@@ -1,11 +1,13 @@
 # Uzbek–English Scholarship Retrieval Benchmark
 
 [![Benchmark](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml)
-[**Try the live explorer**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/) · [Oʻzbekcha](README.uz.md) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
+[**Try the live explorer**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/) · [Browse sources](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) · [Oʻzbekcha](README.uz.md) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
 
-**Can a student ask in Uzbek and find the right scholarship in English?** This pilot compares word BM25, character trigram BM25 and multilingual E5 on the same 32 search intents across 24 scholarship programs. It tests both languages independently as the query language and the document language.
+**Can a student ask in Uzbek and find the right scholarship in English?** This pilot compares word BM25, character trigram BM25 and multilingual E5 on the same 96 search intents across 72 scholarship programs. It tests both languages independently as the query language and the document language.
 
-A search for part-time graduate funding at Oxford illustrates the problem. In the Uzbek → English run, E5 ranked the undergraduate Reach Oxford award first and the relevant Clarendon award second. The university matched, but the degree level was wrong. [Inspect the ranking](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/en/0) or [compare the same question in Cyrillic](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz-Cyrl/en/0).
+A search for part-time graduate funding at Oxford illustrates the problem. In the Uzbek → English run, E5 ranked Oxford–Pershing Square first and the relevant Clarendon award third. Only the latter summary explicitly supports part-time entry without extra paperwork. [Inspect the ranking](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/en/0) or [compare the same question in Cyrillic](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz-Cyrl/en/0).
+
+**Pilot 2** adds 48 programs and 64 questions, including programs in Central Asia and funding for AI research. Browse [the program directory](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) or download the [bilingual corpus](data/corpus.tsv).
 
 **Pilot scope.** These questions, summaries and relevance labels were drafted with AI assistance and await independent bilingual review. Use the [official sources](data/corpus.tsv) for application decisions.
 
@@ -13,18 +15,20 @@ A search for part-time graduate funding at Oxford illustrates the problem. In th
 
 ![Grouped bar chart showing mean nDCG at 10 for three systems in four language directions](results/ndcg.svg)
 
-For Uzbek questions over English documents, E5 scored **0.809 nDCG@10**, compared with **0.476** for trigram BM25. When both sides were Uzbek, trigram BM25 ranked a relevant program first for **31 of 32** questions. E5 did so for **24 of 32**.
+For Uzbek questions over English documents, E5 scored **0.763 nDCG@10**, compared with **0.357** for trigram BM25. When both sides were Uzbek, trigram BM25 ranked a relevant program first for **89 of 96** questions. E5 did so for **71 of 96**.
+
+**How much harder did search get?** On 30 original questions with unchanged labels, growing the candidate pool from 24 to 72 reduced Uzbek → English E5 nDCG@10 from **0.824 to 0.718**. The [matched comparison](experiments/growth.md) isolates the larger pool from the new question mix.
 
 ## What if the student types in Cyrillic?
 
-[Explore the script comparison](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) across 32 matched questions with fixed documents and labels. The last column applies simple conversion rules to the Cyrillic string, without access to the original Latin question.
+[Explore the script comparison](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) across 96 matched questions with fixed documents and labels. The last column applies simple conversion rules to the Cyrillic string, without access to the original Latin question.
 
 | E5 small int8 · nDCG@10 | Latin | Cyrillic | Converted to Latin |
 |---|---:|---:|---:|
-| Uzbek documents | 0.860 | 0.678 | 0.856 |
-| English documents | 0.809 | 0.825 | 0.817 |
+| Uzbek documents | 0.826 | 0.583 | 0.825 |
+| English documents | 0.763 | 0.646 | 0.764 |
 
-For Uzbek documents, conversion increased mean nDCG@10 by **0.178** (95% paired bootstrap interval 0.107 to 0.254). For English documents, the difference was inconclusive. [Read the experiment](experiments/orthography.md) or inspect the [paired results](experiments/scripts/summary.md).
+For Uzbek documents, conversion increased mean nDCG@10 by **0.241** (95% paired bootstrap interval 0.187 to 0.299). For English documents, the increase was **0.118** (0.053 to 0.183). [Read the experiment](experiments/orthography.md) or inspect the [paired results](experiments/scripts/summary.md).
 
 ## Use the benchmark
 
@@ -41,6 +45,7 @@ git clone https://github.com/RahmatullohToirov/uzbek-english-scholarship-retriev
 cd uzbek-english-scholarship-retrieval
 python3 -m benchmark evaluate --replay results/e5.tsv --output reproduced
 python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
+python3 -m benchmark.growth
 python3 -m unittest discover -s tests -v
 ```
 
@@ -67,18 +72,18 @@ python -m benchmark.scripts --e5 --output fresh/scripts
 python -m benchmark search --system e5 --corpus en "Yaponiyada tadqiqot uchun elchixona meni tavsiya qilishi mumkinmi?"
 ```
 
-The reference scores were computed with Python 3.11 on Apple silicon. In a [second run on Ubuntu](experiments/README.md), 5 of 128 top results changed. Both saved score files reproduce their own reports offline. Keep fresh outputs separate when comparing environments. To update the reference snapshots together, use the same commands with `--output results` and `--output experiments/scripts`, then run `python -m benchmark.demo` to rebuild the explorer data.
+The reference scores were computed with Python 3.11 on Apple silicon. The [original 24-program pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/tag/v0.1.0-pilot.1) is preserved separately. See the [experiment index](experiments/README.md) for cross-platform checks. Keep fresh outputs separate when comparing environments. To update the reference snapshots together, use the same commands with `--output results` and `--output experiments/scripts`, then run `python -m benchmark.growth > experiments/growth.md` and `python -m benchmark.demo` to rebuild the explorer data.
 
 ## Experimental design
 
 ```mermaid
 flowchart LR
-    Q[32 paired questions] --> L[Select query and corpus languages]
-    D[24 paired summaries] --> L
+    Q[96 paired questions] --> L[Select query and corpus languages]
+    D[72 paired summaries] --> L
     L --> W[Word BM25]
     L --> C[Trigram BM25]
     L --> E[Multilingual E5]
-    W --> R[Rank all 24 programs]
+    W --> R[Rank all 72 programs]
     C --> R
     E --> R
     R --> S[Score per intent]
@@ -86,13 +91,13 @@ flowchart LR
     S --> A[Macro averages and paired intervals]
 ```
 
-Each language direction has 32 rankings per system. Every system sees just the selected question and document bodies. The first 24 intents have one relevant program each. The remaining eight have two. No model was fine-tuned on these questions.
+Each language direction has 96 rankings per system. Every system sees just the selected question and document bodies. 72 questions have one relevant program and 24 have two to four. No model was fine-tuned on these questions.
 
 - **BM25** uses *k₁* = 1.2 and *b* = 0.75, unique query terms, and positive smoothed inverse document frequencies. Text is NFC-normalized and case-folded. Uzbek apostrophe variants are mapped to a common character. The trigram variant pads each word with boundary markers before splitting it into three-character windows.
 - **E5** follows the [multilingual E5 small model card](https://huggingface.co/intfloat/multilingual-e5-small) with `query: ` and `passage: ` prefixes, mean pooling and unit-length normalization. It scores by cosine similarity using a [fixed ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78). Each sequence runs without padding, with a 512-token limit.
 - **Metrics** measure first-result accuracy (Hit@1), reciprocal rank of the first relevant result through rank 10 (MRR@10), fraction of relevant documents in the first five (Recall@5), and discounted binary gain through rank 10 normalized by the ideal ranking (nDCG@10).
-- **Ties** receive the expected score over all orders of the tied items. This matters when a cross-language query shares no tokens with the corpus. With one relevant document and a 24-way tie, expected Hit@1 is 1/24 regardless of row order.
-- **Uncertainty** is summarized with 5,000 paired bootstrap samples of the 32 intents for each direction. [Full results](results/summary.md) include the E5 minus trigram BM25 differences and intervals.
+- **Ties** receive the expected score over all orders of the tied items. This matters when a cross-language query shares no tokens with the corpus. With one relevant document and a 72-way tie, expected Hit@1 is 1/72 regardless of row order.
+- **Uncertainty** is summarized with 5,000 paired bootstrap samples of the 96 intents for each direction. [Full results](results/summary.md) include the E5 minus trigram BM25 differences and intervals.
 
 [GitHub Actions](.github/workflows/benchmark.yml) runs the tests, regenerates the reports and checks them against the committed files. A manual workflow run also downloads the model, performs fresh CPU inference and saves the reports as artifacts.
 

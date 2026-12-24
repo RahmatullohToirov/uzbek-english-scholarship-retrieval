@@ -21,31 +21,31 @@
 <path d="M810 112 V599" stroke="#d6dfe7"/>
 <text x="810" y="101" font-size="14" text-anchor="middle">1</text>
 <text x="26" y="169" font-size="17" font-weight="600">English → English</text>
-<rect x="210" y="127" width="493.92" height="19" rx="3" fill="#45637f"><title>English → English, Word BM25, 0.823</title></rect>
-<text x="713.92" y="142" font-size="15">0.823</text>
-<rect x="210" y="155" width="517.35" height="19" rx="3" fill="#087f73"><title>English → English, Trigram BM25, 0.862</title></rect>
-<text x="737.35" y="170" font-size="15">0.862</text>
-<rect x="210" y="183" width="565.11" height="19" rx="3" fill="#ba4a1c"><title>English → English, E5 small int8, 0.942</title></rect>
-<text x="785.11" y="198" font-size="15">0.942</text>
+<rect x="210" y="127" width="492.39" height="19" rx="3" fill="#45637f"><title>English → English, Word BM25, 0.821</title></rect>
+<text x="712.39" y="142" font-size="15">0.821</text>
+<rect x="210" y="155" width="535.05" height="19" rx="3" fill="#087f73"><title>English → English, Trigram BM25, 0.892</title></rect>
+<text x="755.05" y="170" font-size="15">0.892</text>
+<rect x="210" y="183" width="558.64" height="19" rx="3" fill="#ba4a1c"><title>English → English, E5 small int8, 0.931</title></rect>
+<text x="778.64" y="198" font-size="15">0.931</text>
 <text x="26" y="291" font-size="17" font-weight="600">Uzbek → Uzbek</text>
-<rect x="210" y="249" width="506.22" height="19" rx="3" fill="#45637f"><title>Uzbek → Uzbek, Word BM25, 0.844</title></rect>
-<text x="726.22" y="264" font-size="15">0.844</text>
-<rect x="210" y="277" width="583.07" height="19" rx="3" fill="#087f73"><title>Uzbek → Uzbek, Trigram BM25, 0.972</title></rect>
-<text x="803.07" y="292" font-size="15">0.972</text>
-<rect x="210" y="305" width="516.18" height="19" rx="3" fill="#ba4a1c"><title>Uzbek → Uzbek, E5 small int8, 0.860</title></rect>
-<text x="736.18" y="320" font-size="15">0.860</text>
+<rect x="210" y="249" width="491.21" height="19" rx="3" fill="#45637f"><title>Uzbek → Uzbek, Word BM25, 0.819</title></rect>
+<text x="711.21" y="264" font-size="15">0.819</text>
+<rect x="210" y="277" width="574.42" height="19" rx="3" fill="#087f73"><title>Uzbek → Uzbek, Trigram BM25, 0.957</title></rect>
+<text x="794.42" y="292" font-size="15">0.957</text>
+<rect x="210" y="305" width="495.62" height="19" rx="3" fill="#ba4a1c"><title>Uzbek → Uzbek, E5 small int8, 0.826</title></rect>
+<text x="715.62" y="320" font-size="15">0.826</text>
 <text x="26" y="413" font-size="17" font-weight="600">English → Uzbek</text>
-<rect x="210" y="371" width="134.55" height="19" rx="3" fill="#45637f"><title>English → Uzbek, Word BM25, 0.224</title></rect>
-<text x="354.55" y="386" font-size="15">0.224</text>
-<rect x="210" y="399" width="281.39" height="19" rx="3" fill="#087f73"><title>English → Uzbek, Trigram BM25, 0.469</title></rect>
-<text x="501.39" y="414" font-size="15">0.469</text>
-<rect x="210" y="427" width="501.89" height="19" rx="3" fill="#ba4a1c"><title>English → Uzbek, E5 small int8, 0.836</title></rect>
-<text x="721.89" y="442" font-size="15">0.836</text>
+<rect x="210" y="371" width="64.87" height="19" rx="3" fill="#45637f"><title>English → Uzbek, Word BM25, 0.108</title></rect>
+<text x="284.87" y="386" font-size="15">0.108</text>
+<rect x="210" y="399" width="215.38" height="19" rx="3" fill="#087f73"><title>English → Uzbek, Trigram BM25, 0.359</title></rect>
+<text x="435.38" y="414" font-size="15">0.359</text>
+<rect x="210" y="427" width="446.31" height="19" rx="3" fill="#ba4a1c"><title>English → Uzbek, E5 small int8, 0.744</title></rect>
+<text x="666.31" y="442" font-size="15">0.744</text>
 <text x="26" y="535" font-size="17" font-weight="600">Uzbek → English</text>
-<rect x="210" y="493" width="160.28" height="19" rx="3" fill="#45637f"><title>Uzbek → English, Word BM25, 0.267</title></rect>
-<text x="380.28" y="508" font-size="15">0.267</text>
-<rect x="210" y="521" width="285.54" height="19" rx="3" fill="#087f73"><title>Uzbek → English, Trigram BM25, 0.476</title></rect>
-<text x="505.54" y="536" font-size="15">0.476</text>
-<rect x="210" y="549" width="485.65" height="19" rx="3" fill="#ba4a1c"><title>Uzbek → English, E5 small int8, 0.809</title></rect>
-<text x="705.65" y="564" font-size="15">0.809</text>
+<rect x="210" y="493" width="75.76" height="19" rx="3" fill="#45637f"><title>Uzbek → English, Word BM25, 0.126</title></rect>
+<text x="295.76" y="508" font-size="15">0.126</text>
+<rect x="210" y="521" width="214.47" height="19" rx="3" fill="#087f73"><title>Uzbek → English, Trigram BM25, 0.357</title></rect>
+<text x="434.47" y="536" font-size="15">0.357</text>
+<rect x="210" y="549" width="457.91" height="19" rx="3" fill="#ba4a1c"><title>Uzbek → English, E5 small int8, 0.763</title></rect>
+<text x="677.91" y="564" font-size="15">0.763</text>
 </g></svg>
