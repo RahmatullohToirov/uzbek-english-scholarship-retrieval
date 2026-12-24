@@ -1,0 +1,385 @@
+query_lang	doc_lang	system	id	top_tie_group	Hit@1	MRR@10	Recall@5	nDCG@10
+en	en	Word BM25	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q02	clarendon	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q04	reach	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q06	edinburgh	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q07	epfl	0.00000000	0.00000000	0.00000000	0.00000000
+en	en	Word BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q12	epfl	0.00000000	0.25000000	1.00000000	0.43067656
+en	en	Word BM25	q13	schmidt	0.00000000	0.14285714	0.00000000	0.33333333
+en	en	Word BM25	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q15	twente	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q16	mext	0.00000000	0.00000000	0.00000000	0.00000000
+en	en	Word BM25	q17	kth	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q18	erasmus	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q19	clarendon	0.00000000	0.50000000	1.00000000	0.63092975
+en	en	Word BM25	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q25	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q26	edinburgh	0.00000000	0.25000000	0.50000000	0.44864382
+en	en	Word BM25	q27	nl	0.00000000	0.50000000	1.00000000	0.69342640
+en	en	Word BM25	q28	gates	1.00000000	1.00000000	1.00000000	0.86378011
+en	en	Word BM25	q29	nl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Word BM25	q30	lund	0.00000000	0.20000000	0.50000000	0.43062412
+en	en	Word BM25	q31	edinburgh	1.00000000	1.00000000	0.50000000	0.81752959
+en	en	Word BM25	q32	rackham	0.00000000	0.50000000	1.00000000	0.69342640
+en	en	Trigram BM25	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q02	clarendon	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q04	reach	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q06	edinburgh	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q07	epfl	0.00000000	0.10000000	0.00000000	0.28906483
+en	en	Trigram BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q12	eth	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q13	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q15	twente	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q16	rackham	0.00000000	0.00000000	0.00000000	0.00000000
+en	en	Trigram BM25	q17	kth	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q18	erasmus	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q25	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q26	lund	1.00000000	1.00000000	0.50000000	0.79772289
+en	en	Trigram BM25	q27	eth	0.00000000	0.16666667	0.00000000	0.21840744
+en	en	Trigram BM25	q28	lund	0.00000000	0.50000000	1.00000000	0.62405052
+en	en	Trigram BM25	q29	nl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	Trigram BM25	q30	lund	0.00000000	0.14285714	0.00000000	0.38895809
+en	en	Trigram BM25	q31	rhodes	0.00000000	0.50000000	0.50000000	0.58027921
+en	en	Trigram BM25	q32	erasmus	0.00000000	0.50000000	1.00000000	0.69342640
+en	en	E5 small int8	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q02	clarendon	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q04	reach	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q06	edinburgh	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q07	reach	0.00000000	0.50000000	1.00000000	0.63092975
+en	en	E5 small int8	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q12	eth	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q13	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q15	twente	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q16	lund	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q17	kth	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q18	nl	0.00000000	0.50000000	1.00000000	0.63092975
+en	en	E5 small int8	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q25	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q26	lund	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q27	knight	1.00000000	1.00000000	0.50000000	0.61314719
+en	en	E5 small int8	q28	gates	1.00000000	1.00000000	1.00000000	0.87721532
+en	en	E5 small int8	q29	twente	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q30	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+en	en	E5 small int8	q31	rhodes	0.00000000	0.50000000	1.00000000	0.69342640
+en	en	E5 small int8	q32	erasmus	0.00000000	0.50000000	1.00000000	0.69342640
+uz	uz	Word BM25	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q02	clarendon	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q04	knight	0.00000000	0.50000000	1.00000000	0.63092975
+uz	uz	Word BM25	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q06	pearson	0.00000000	0.25000000	1.00000000	0.43067656
+uz	uz	Word BM25	q07	knight	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q12	rhodes	0.00000000	0.50000000	1.00000000	0.63092975
+uz	uz	Word BM25	q13	mccall	0.00000000	0.50000000	1.00000000	0.63092975
+uz	uz	Word BM25	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q15	twente	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q16	lund	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q17	kth	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q18	erasmus	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q23	rhodes	0.00000000	0.50000000	1.00000000	0.63092975
+uz	uz	Word BM25	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q25	rhodes	1.00000000	1.00000000	0.50000000	0.79772289
+uz	uz	Word BM25	q26	kth	1.00000000	1.00000000	0.50000000	0.61314719
+uz	uz	Word BM25	q27	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q28	edinburgh	0.00000000	0.50000000	0.50000000	0.39866876
+uz	uz	Word BM25	q29	twente	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Word BM25	q30	boutmy	0.00000000	0.33333333	0.50000000	0.30657360
+uz	uz	Word BM25	q31	chevening	0.00000000	0.33333333	0.50000000	0.52498103
+uz	uz	Word BM25	q32	australia	0.00000000	0.16666667	0.00000000	0.40298313
+uz	uz	Trigram BM25	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q02	clarendon	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q04	reach	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q06	edinburgh	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q07	knight	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q12	eth	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q13	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q15	twente	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q16	lund	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q17	kth	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q18	erasmus	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q25	rhodes	1.00000000	1.00000000	0.50000000	0.81752959
+uz	uz	Trigram BM25	q26	kth	1.00000000	1.00000000	1.00000000	0.91972079
+uz	uz	Trigram BM25	q27	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q28	erasmus	1.00000000	1.00000000	0.50000000	0.83155463
+uz	uz	Trigram BM25	q29	nl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	Trigram BM25	q30	epfl	1.00000000	1.00000000	1.00000000	0.87721532
+uz	uz	Trigram BM25	q31	rtp	0.00000000	0.50000000	1.00000000	0.65092093
+uz	uz	Trigram BM25	q32	mext	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q02	clarendon	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q04	reach	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q06	edinburgh	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q07	reach	0.00000000	0.33333333	1.00000000	0.50000000
+uz	uz	E5 small int8	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q12	eth	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q13	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q15	nl	0.00000000	0.33333333	1.00000000	0.50000000
+uz	uz	E5 small int8	q16	boutmy	0.00000000	0.14285714	0.00000000	0.33333333
+uz	uz	E5 small int8	q17	boutmy	0.00000000	0.33333333	1.00000000	0.50000000
+uz	uz	E5 small int8	q18	nl	0.00000000	0.50000000	1.00000000	0.63092975
+uz	uz	E5 small int8	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q25	rhodes	1.00000000	1.00000000	1.00000000	0.87721532
+uz	uz	E5 small int8	q26	boutmy	0.00000000	0.50000000	0.50000000	0.56409209
+uz	uz	E5 small int8	q27	rackham	0.00000000	0.50000000	1.00000000	0.62405052
+uz	uz	E5 small int8	q28	pearson	0.00000000	0.50000000	0.50000000	0.38685281
+uz	uz	E5 small int8	q29	nl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q30	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	uz	E5 small int8	q31	clarendon	1.00000000	1.00000000	0.50000000	0.61314719
+uz	uz	E5 small int8	q32	mext	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Word BM25	q01	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q02	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q03	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q04	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q05	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q06	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q07	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Word BM25	q09	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q10	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q11	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q12	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q13	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q14	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q15	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q16	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q17	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q18	nl	0.00000000	0.08386818	0.17391304	0.15406780
+en	uz	Word BM25	q19	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q20	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q21	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q22	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q23	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q24	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+en	uz	Word BM25	q25	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Word BM25	q26	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Word BM25	q27	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Word BM25	q28	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Word BM25	q29	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Word BM25	q30	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Word BM25	q31	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Word BM25	q32	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+en	uz	Trigram BM25	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Trigram BM25	q02	nl	0.00000000	0.12500000	0.00000000	0.31546488
+en	uz	Trigram BM25	q03	nl	0.00000000	0.50000000	1.00000000	0.63092975
+en	uz	Trigram BM25	q04	knight	0.00000000	0.33333333	1.00000000	0.50000000
+en	uz	Trigram BM25	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Trigram BM25	q06	erasmus	0.00000000	0.33333333	1.00000000	0.50000000
+en	uz	Trigram BM25	q07	nl	0.00000000	0.33333333	1.00000000	0.50000000
+en	uz	Trigram BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Trigram BM25	q09	edinburgh	0.00000000	0.16666667	0.00000000	0.35620719
+en	uz	Trigram BM25	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Trigram BM25	q11	epfl	0.00000000	0.16666667	0.00000000	0.35620719
+en	uz	Trigram BM25	q12	edinburgh	0.00000000	0.00000000	0.00000000	0.00000000
+en	uz	Trigram BM25	q13	nl	0.00000000	0.12500000	0.00000000	0.31546488
+en	uz	Trigram BM25	q14	boutmy	0.00000000	0.14285714	0.00000000	0.33333333
+en	uz	Trigram BM25	q15	edinburgh	0.00000000	0.25000000	1.00000000	0.43067656
+en	uz	Trigram BM25	q16	rackham	0.00000000	0.00000000	0.00000000	0.00000000
+en	uz	Trigram BM25	q17	boutmy	0.00000000	0.00000000	0.00000000	0.00000000
+en	uz	Trigram BM25	q18	mccall	0.00000000	0.33333333	1.00000000	0.50000000
+en	uz	Trigram BM25	q19	edinburgh	0.00000000	0.50000000	1.00000000	0.63092975
+en	uz	Trigram BM25	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Trigram BM25	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Trigram BM25	q22	rackham	0.00000000	0.25000000	1.00000000	0.43067656
+en	uz	Trigram BM25	q23	nl	0.00000000	0.16666667	0.00000000	0.35620719
+en	uz	Trigram BM25	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	Trigram BM25	q25	boutmy	0.00000000	0.16666667	0.00000000	0.21840744
+en	uz	Trigram BM25	q26	eth	0.00000000	0.10000000	0.00000000	0.17723929
+en	uz	Trigram BM25	q27	nl	0.00000000	0.00000000	0.00000000	0.00000000
+en	uz	Trigram BM25	q28	nl	0.00000000	0.33333333	0.50000000	0.52498103
+en	uz	Trigram BM25	q29	edinburgh	0.00000000	0.50000000	1.00000000	0.69342640
+en	uz	Trigram BM25	q30	knight	0.00000000	0.00000000	0.00000000	0.00000000
+en	uz	Trigram BM25	q31	boutmy	0.00000000	0.00000000	0.00000000	0.00000000
+en	uz	Trigram BM25	q32	edinburgh	0.00000000	0.20000000	0.50000000	0.23719771
+en	uz	E5 small int8	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q02	clarendon	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q04	reach	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q06	rackham	0.00000000	0.50000000	1.00000000	0.63092975
+en	uz	E5 small int8	q07	rackham	0.00000000	0.50000000	1.00000000	0.63092975
+en	uz	E5 small int8	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q10	pearson	0.00000000	0.50000000	1.00000000	0.63092975
+en	uz	E5 small int8	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q12	eth	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q13	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q15	nl	0.00000000	0.50000000	1.00000000	0.63092975
+en	uz	E5 small int8	q16	lund	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q17	boutmy	0.00000000	0.33333333	1.00000000	0.50000000
+en	uz	E5 small int8	q18	nl	0.00000000	0.50000000	1.00000000	0.63092975
+en	uz	E5 small int8	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q25	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q26	boutmy	0.00000000	0.16666667	0.00000000	0.42278983
+en	uz	E5 small int8	q27	nl	0.00000000	0.25000000	0.50000000	0.45749453
+en	uz	E5 small int8	q28	nl	0.00000000	0.50000000	1.00000000	0.65092093
+en	uz	E5 small int8	q29	nl	1.00000000	1.00000000	1.00000000	1.00000000
+en	uz	E5 small int8	q30	boutmy	0.00000000	0.50000000	1.00000000	0.69342640
+en	uz	E5 small int8	q31	australia	0.00000000	0.20000000	0.50000000	0.23719771
+en	uz	E5 small int8	q32	erasmus	0.00000000	0.50000000	1.00000000	0.65092093
+uz	en	Word BM25	q01	mccall	0.00000000	0.06495310	0.13636364	0.13239225
+uz	en	Word BM25	q02	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q03	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q04	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q05	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q06	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q07	mccall	0.00000000	0.06495310	0.13636364	0.13239225
+uz	en	Word BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Word BM25	q09	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q10	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q11	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q12	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q13	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Word BM25	q14	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q15	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q16	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q17	mccall	0.00000000	0.06495310	0.13636364	0.13239225
+uz	en	Word BM25	q18	mccall	0.00000000	0.06495310	0.13636364	0.13239225
+uz	en	Word BM25	q19	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q20	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q21	adb	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Word BM25	q22	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q23	mccall	0.00000000	0.06495310	0.13636364	0.13239225
+uz	en	Word BM25	q24	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.04166667	0.12204034	0.20833333	0.18931497
+uz	en	Word BM25	q25	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Word BM25	q26	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Word BM25	q27	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Word BM25	q28	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Word BM25	q29	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Word BM25	q30	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Word BM25	q31	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Word BM25	q32	adb,australia,boutmy,chevening,clarendon,edinburgh,epfl,erasmus,eth,fulbright,gates,knight,kth,lund,mccall,mext,nl,pearson,rackham,reach,rhodes,rtp,schmidt,twente	0.08333333	0.21846101	0.20833333	0.23215589
+uz	en	Trigram BM25	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Trigram BM25	q02	rtp	0.00000000	0.12500000	0.00000000	0.31546488
+uz	en	Trigram BM25	q03	mext	0.00000000	0.10000000	0.00000000	0.28906483
+uz	en	Trigram BM25	q04	erasmus	0.00000000	0.33333333	1.00000000	0.50000000
+uz	en	Trigram BM25	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Trigram BM25	q06	schmidt	0.00000000	0.33333333	1.00000000	0.50000000
+uz	en	Trigram BM25	q07	schmidt	0.00000000	0.00000000	0.00000000	0.00000000
+uz	en	Trigram BM25	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Trigram BM25	q09	pearson	0.00000000	0.11111111	0.00000000	0.30103000
+uz	en	Trigram BM25	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Trigram BM25	q11	mccall	0.00000000	0.50000000	1.00000000	0.63092975
+uz	en	Trigram BM25	q12	schmidt	0.00000000	0.00000000	0.00000000	0.00000000
+uz	en	Trigram BM25	q13	mccall	0.00000000	0.16666667	0.00000000	0.35620719
+uz	en	Trigram BM25	q14	mccall	0.00000000	0.14285714	0.00000000	0.33333333
+uz	en	Trigram BM25	q15	mccall	0.00000000	0.16666667	0.00000000	0.35620719
+uz	en	Trigram BM25	q16	schmidt	0.00000000	0.20000000	1.00000000	0.38685281
+uz	en	Trigram BM25	q17	pearson	0.00000000	0.00000000	0.00000000	0.00000000
+uz	en	Trigram BM25	q18	schmidt	0.00000000	0.25000000	1.00000000	0.43067656
+uz	en	Trigram BM25	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Trigram BM25	q20	mccall	0.00000000	0.14285714	0.00000000	0.33333333
+uz	en	Trigram BM25	q21	nl	0.00000000	0.50000000	1.00000000	0.63092975
+uz	en	Trigram BM25	q22	pearson	0.00000000	0.12500000	0.00000000	0.31546488
+uz	en	Trigram BM25	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Trigram BM25	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	Trigram BM25	q25	mccall	0.00000000	0.50000000	0.50000000	0.56409209
+uz	en	Trigram BM25	q26	mccall	0.00000000	0.00000000	0.00000000	0.00000000
+uz	en	Trigram BM25	q27	rackham	0.00000000	0.14285714	0.00000000	0.20438240
+uz	en	Trigram BM25	q28	rackham	0.00000000	0.20000000	0.50000000	0.23719771
+uz	en	Trigram BM25	q29	nl	1.00000000	1.00000000	0.50000000	0.61314719
+uz	en	Trigram BM25	q30	mccall	0.00000000	0.33333333	0.50000000	0.30657360
+uz	en	Trigram BM25	q31	mccall	0.00000000	0.00000000	0.00000000	0.00000000
+uz	en	Trigram BM25	q32	epfl	0.00000000	0.50000000	1.00000000	0.62405052
+uz	en	E5 small int8	q01	chevening	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q02	reach	0.00000000	0.50000000	1.00000000	0.63092975
+uz	en	E5 small int8	q03	rhodes	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q04	reach	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q05	gates	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q06	edinburgh	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q07	reach	0.00000000	0.25000000	1.00000000	0.43067656
+uz	en	E5 small int8	q08	rackham	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q09	fulbright	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q10	mccall	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q11	pearson	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q12	twente	0.00000000	0.50000000	1.00000000	0.63092975
+uz	en	E5 small int8	q13	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q14	nl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q15	twente	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q16	kth	0.00000000	0.14285714	0.00000000	0.33333333
+uz	en	E5 small int8	q17	nl	0.00000000	0.50000000	1.00000000	0.63092975
+uz	en	E5 small int8	q18	nl	0.00000000	0.33333333	1.00000000	0.50000000
+uz	en	E5 small int8	q19	schmidt	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q20	boutmy	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q21	reach	0.00000000	0.33333333	1.00000000	0.50000000
+uz	en	E5 small int8	q22	mext	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q23	australia	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q24	rtp	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q25	rhodes	1.00000000	1.00000000	1.00000000	0.91972079
+uz	en	E5 small int8	q26	gates	0.00000000	0.33333333	0.50000000	0.30657360
+uz	en	E5 small int8	q27	rackham	0.00000000	0.25000000	0.50000000	0.26406812
+uz	en	E5 small int8	q28	reach	0.00000000	0.25000000	0.50000000	0.26406812
+uz	en	E5 small int8	q29	nl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q30	epfl	1.00000000	1.00000000	1.00000000	1.00000000
+uz	en	E5 small int8	q31	clarendon	1.00000000	1.00000000	0.50000000	0.61314719
+uz	en	E5 small int8	q32	mext	1.00000000	1.00000000	1.00000000	0.87721532

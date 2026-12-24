@@ -1,0 +1,54 @@
+"""Read paired documents and questions. Only body text goes to retrievers."""
+
+import csv
+import hashlib
+from dataclasses import dataclass
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+LANGUAGES = ("en", "uz")
+DIRECTIONS = (("en", "en"), ("uz", "uz"), ("en", "uz"), ("uz", "en"))
+
+
+@dataclass(frozen=True)
+class Dataset:
+    docs: dict
+    queries: dict
+    relevant: dict
+    digest: str
+
+
+def _read(path, fields):
+    rows = {}
+    with path.open(encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        if reader.fieldnames != fields.split():
+            raise ValueError(f"{path}: invalid header")
+        for item in reader:
+            if None in item or not all(value and value.strip() for value in item.values()):
+                raise ValueError(f"{path}:{reader.line_num}: missing or extra field")
+            key = item.pop("id")
+            if key in rows:
+                raise ValueError(f"{path}: duplicate id {key}")
+            rows[key] = item
+    if not rows:
+        raise ValueError(f"{path}: empty dataset")
+    return rows
+
+
+def load(folder=DATA):
+    corpus = folder / "corpus.tsv"
+    intents = folder / "intents.tsv"
+    docs = _read(corpus, "id name en uz source")
+    queries = _read(intents, "id en uz relevant rationale")
+    for key, row in docs.items():
+        if not row["source"].startswith("https://"):
+            raise ValueError(f"{key}: missing HTTPS source")
+    relevant = {}
+    for key, query in queries.items():
+        labels = query.pop("relevant").split(",")
+        if len(labels) != len(set(labels)) or not set(labels) <= docs.keys():
+            raise ValueError(f"{key}: duplicate or unknown document id")
+        relevant[key] = set(labels)
+    digest = hashlib.sha256(corpus.read_bytes() + b"\0" + intents.read_bytes()).hexdigest()
+    return Dataset(docs, queries, relevant, digest)

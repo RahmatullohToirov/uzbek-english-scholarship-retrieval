@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the software and include the Git revision of the data you evaluated."
+title: "Uzbek–English Scholarship Retrieval Benchmark"
+type: software
+authors:
+  - family-names: Toirov
+    given-names: Rahmatulloh
+repository-code: "https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval"
+license: MIT
+keywords:
+  - information retrieval
+  - multilingual NLP
+  - Uzbek
+  - scholarship search

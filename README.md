@@ -1,0 +1,85 @@
+# Uzbek–English Scholarship Retrieval Benchmark
+
+[![Benchmark](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml)
+[Oʻzbekcha](README.uz.md) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
+
+**Can a student ask in Uzbek and find the right scholarship in English?** This pilot compares word BM25, character trigram BM25 and multilingual E5 on the same 32 search intents across 24 scholarship programs. It tests both languages independently as the query language and the document language.
+
+A search for part-time graduate funding at Oxford illustrates the problem. In the Uzbek → English run, E5 ranked the undergraduate Reach Oxford award first and the relevant Clarendon award second. The university matched, but the degree level was wrong. [Inspect q02](data/intents.tsv) and the [ranked scores](results/e5.tsv).
+
+## Results
+
+![Grouped bar chart showing mean nDCG at 10 for three systems in four language directions](results/ndcg.svg)
+
+For Uzbek questions over English documents, E5 scored **0.809 nDCG@10**, compared with **0.476** for trigram BM25. When both sides were Uzbek, trigram BM25 ranked a relevant program first for **31 of 32** questions. E5 did so for **24 of 32**.
+
+These results describe a small, AI-authored pilot. The questions, summaries and labels await independent bilingual review. The corpus represents selected details from official program pages. Use the [source links](data/corpus.tsv) for application decisions.
+
+## Reproduce the comparison
+
+The lexical experiments and E5 score replay require only the Python standard library. Run these commands from the repository root with Python 3.11 or later.
+
+```bash
+git clone https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval.git
+cd uzbek-english-scholarship-retrieval
+python3 -m benchmark evaluate --replay results/e5.tsv --output reproduced
+python3 -m unittest discover -s tests -v
+```
+
+Replay computes both BM25 variants from scratch and evaluates the saved E5 cosine scores. It checks the dataset digest, model revision, score ranges and query coverage. Omit `--replay results/e5.tsv` to run just the two lexical systems.
+
+Search the Uzbek summaries locally with the trigram index.
+
+```bash
+python3 -m benchmark search --corpus uz "Shvetsiyada magistratura kontraktini qaysi grant qoplaydi?"
+```
+
+## Run the neural model
+
+Use Python 3.11 for the pinned inference environment. The download command verifies the SHA-256 checksums of the tokenizer and quantized ONNX model (about 135 MB total). All inference runs locally on CPU.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --only-binary=:all: -r requirements-e5.txt
+python -m benchmark.model_files
+python -m benchmark evaluate --e5 --output fresh
+python -m benchmark search --system e5 --corpus en "Yaponiyada tadqiqot uchun elchixona meni tavsiya qilishi mumkinmi?"
+```
+
+The reference scores were computed with Python 3.11 on Apple silicon. Different CPU kernels can produce slightly different quantized scores. Keep fresh outputs separate when comparing environments. To intentionally update the checked-in results after changing the data, run `python -m benchmark evaluate --e5 --output results`.
+
+## Experimental design
+
+```mermaid
+flowchart LR
+    Q[32 paired questions] --> L[Select query and corpus languages]
+    D[24 paired summaries] --> L
+    L --> W[Word BM25]
+    L --> C[Trigram BM25]
+    L --> E[Multilingual E5]
+    W --> R[Rank all 24 programs]
+    C --> R
+    E --> R
+    R --> S[Score per intent]
+    J[Binary relevance judgments] --> S
+    S --> A[Macro averages and paired intervals]
+```
+
+Each language direction has 32 rankings per system. Every system sees just the selected question and document bodies. The first 24 intents have one relevant program each. The remaining eight have two. No model was fine-tuned on these questions.
+
+- **BM25** uses *k₁* = 1.2 and *b* = 0.75, unique query terms, and positive smoothed inverse document frequencies. Text is NFC-normalized and case-folded. Uzbek apostrophe variants are mapped to a common character. The trigram variant pads each word with boundary markers before splitting it into three-character windows.
+- **E5** follows the [multilingual E5 small model card](https://huggingface.co/intfloat/multilingual-e5-small) with `query: ` and `passage: ` prefixes, mean pooling and unit-length normalization. It scores by cosine similarity using a [fixed ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78). Each sequence runs without padding, with a 512-token limit.
+- **Metrics** measure first-result accuracy (Hit@1), reciprocal rank of the first relevant result through rank 10 (MRR@10), fraction of relevant documents in the first five (Recall@5), and discounted binary gain through rank 10 normalized by the ideal ranking (nDCG@10).
+- **Ties** receive the expected score over all orders of the tied items. This matters when a cross-language query shares no tokens with the corpus. With one relevant document and a 24-way tie, expected Hit@1 is 1/24 regardless of row order.
+- **Uncertainty** is summarized with 5,000 paired bootstrap samples of the 32 intents for each direction. [Full results](results/summary.md) include the E5 minus trigram BM25 differences and intervals.
+
+[GitHub Actions](.github/workflows/benchmark.yml) runs the tests, regenerates the reports and checks them against the committed files. A manual workflow run also downloads the model, performs fresh CPU inference and saves the reports as artifacts.
+
+## Limitations and next experiments
+
+Short, parallel summaries and questions written from the same sources may inflate lexical overlap. The open pilot has no hidden evaluation set. A useful next experiment would collect questions independently from Uzbek speakers, have two bilingual reviewers judge each candidate, and compare Latin and Cyrillic spellings on held-out intents. See the [annotation notes](data/README.md) for correction guidelines.
+
+## License and citation
+
+The [MIT license](LICENSE) covers the original project files. Model weights and provider websites have their own terms. Cite the software using [CITATION.cff](CITATION.cff) and record the Git revision used for evaluation.

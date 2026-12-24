@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 624" role="img">
+<title>Mean nDCG at 10 by query language and document language</title>
+<rect width="100%" height="100%" fill="#f8fafc" rx="14"/>
+<g font-family="system-ui, sans-serif" fill="#142b44">
+<text x="26" y="40" font-size="23" font-weight="700">Retrieval quality · nDCG@10</text>
+<text x="26" y="67" font-size="15">Query language → document language</text>
+<rect x="395" y="32" width="13" height="13" rx="2" fill="#45637f"/>
+<text x="414" y="44" font-size="15">Word BM25</text>
+<rect x="559" y="32" width="13" height="13" rx="2" fill="#087f73"/>
+<text x="578" y="44" font-size="15">Trigram BM25</text>
+<rect x="723" y="32" width="13" height="13" rx="2" fill="#ba4a1c"/>
+<text x="742" y="44" font-size="15">E5 small int8</text>
+<path d="M210 112 V599" stroke="#d6dfe7"/>
+<text x="210" y="101" font-size="14" text-anchor="middle">0</text>
+<path d="M360 112 V599" stroke="#d6dfe7"/>
+<text x="360" y="101" font-size="14" text-anchor="middle">0.25</text>
+<path d="M510 112 V599" stroke="#d6dfe7"/>
+<text x="510" y="101" font-size="14" text-anchor="middle">0.5</text>
+<path d="M660 112 V599" stroke="#d6dfe7"/>
+<text x="660" y="101" font-size="14" text-anchor="middle">0.75</text>
+<path d="M810 112 V599" stroke="#d6dfe7"/>
+<text x="810" y="101" font-size="14" text-anchor="middle">1</text>
+<text x="26" y="169" font-size="17" font-weight="600">English → English</text>
+<rect x="210" y="127" width="493.92" height="19" rx="3" fill="#45637f"><title>English → English, Word BM25, 0.823</title></rect>
+<text x="713.92" y="142" font-size="15">0.823</text>
+<rect x="210" y="155" width="517.35" height="19" rx="3" fill="#087f73"><title>English → English, Trigram BM25, 0.862</title></rect>
+<text x="737.35" y="170" font-size="15">0.862</text>
+<rect x="210" y="183" width="565.11" height="19" rx="3" fill="#ba4a1c"><title>English → English, E5 small int8, 0.942</title></rect>
+<text x="785.11" y="198" font-size="15">0.942</text>
+<text x="26" y="291" font-size="17" font-weight="600">Uzbek → Uzbek</text>
+<rect x="210" y="249" width="506.22" height="19" rx="3" fill="#45637f"><title>Uzbek → Uzbek, Word BM25, 0.844</title></rect>
+<text x="726.22" y="264" font-size="15">0.844</text>
+<rect x="210" y="277" width="583.07" height="19" rx="3" fill="#087f73"><title>Uzbek → Uzbek, Trigram BM25, 0.972</title></rect>
+<text x="803.07" y="292" font-size="15">0.972</text>
+<rect x="210" y="305" width="516.18" height="19" rx="3" fill="#ba4a1c"><title>Uzbek → Uzbek, E5 small int8, 0.860</title></rect>
+<text x="736.18" y="320" font-size="15">0.860</text>
+<text x="26" y="413" font-size="17" font-weight="600">English → Uzbek</text>
+<rect x="210" y="371" width="134.55" height="19" rx="3" fill="#45637f"><title>English → Uzbek, Word BM25, 0.224</title></rect>
+<text x="354.55" y="386" font-size="15">0.224</text>
+<rect x="210" y="399" width="281.39" height="19" rx="3" fill="#087f73"><title>English → Uzbek, Trigram BM25, 0.469</title></rect>
+<text x="501.39" y="414" font-size="15">0.469</text>
+<rect x="210" y="427" width="501.89" height="19" rx="3" fill="#ba4a1c"><title>English → Uzbek, E5 small int8, 0.836</title></rect>
+<text x="721.89" y="442" font-size="15">0.836</text>
+<text x="26" y="535" font-size="17" font-weight="600">Uzbek → English</text>
+<rect x="210" y="493" width="160.28" height="19" rx="3" fill="#45637f"><title>Uzbek → English, Word BM25, 0.267</title></rect>
+<text x="380.28" y="508" font-size="15">0.267</text>
+<rect x="210" y="521" width="285.54" height="19" rx="3" fill="#087f73"><title>Uzbek → English, Trigram BM25, 0.476</title></rect>
+<text x="505.54" y="536" font-size="15">0.476</text>
+<rect x="210" y="549" width="485.65" height="19" rx="3" fill="#ba4a1c"><title>Uzbek → English, E5 small int8, 0.809</title></rect>
+<text x="705.65" y="564" font-size="15">0.809</text>
+</g></svg>
