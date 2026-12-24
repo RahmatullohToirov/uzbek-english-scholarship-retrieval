@@ -1,14 +1,15 @@
-"""Build a self-contained, network-free explorer from the two reference snapshots."""
+"""Build a network-free explorer from the validated reference snapshots."""
 
 import argparse
 import json
 from pathlib import Path
 from statistics import fmean
 
+from .bilingual import VIEWS, bilingual_data, rankings
 from .data import DATA, load, source_catalog
-from .experiment import DENSE, LEXICAL, load_e5, rankings
+from .experiment import DENSE, LEXICAL, load_e5
 from .metrics import evaluate, score_groups
-from .orthography import CYRILLIC, RESTORED, script_data
+from .orthography import CYRILLIC, LETTERS, RESTORED, script_data
 from .report import paired_interval
 
 ROOT = DATA.parent
@@ -17,22 +18,27 @@ ROOT = DATA.parent
 def build():
     pilot = load()
     extended = script_data(pilot)
-    base = load_e5(ROOT / "results/e5.tsv", pilot)
-    variants = load_e5(ROOT / "experiments/scripts/e5.tsv", extended)
-    if any(base[key] != variants[key] for key in base.keys() & variants.keys()):
-        raise ValueError("The two snapshots disagree on the original Uzbek questions")
+    full = bilingual_data()
+    neural = load_e5(ROOT / "experiments/bilingual/e5.tsv", full)
+    for name, data in [("results", pilot), ("experiments/scripts", extended)]:
+        reference = load_e5(ROOT / name / "e5.tsv", data)
+        if any(neural[key] != values for key, values in reference.items()):
+            raise ValueError(f"Bilingual controls disagree with {name}")
+    ids = {key: i for i, key in enumerate(pilot.docs)}
     models = [DENSE, *reversed(LEXICAL)]
     runs = {}
-    for data, scores in [(pilot, base), (extended, variants)]:
-        for query, doc, system, key, values in rankings(data, scores):
+    for query, key, system, views in rankings(full, neural):
+        for doc, values in views.items():
             direction = runs.setdefault(f"{query}/{doc}", {})
             model = direction.setdefault(system, {"items": {}})
+            # Store a document index for each singleton and a list for a tie.
+            groups = [[ids[k] for k in g] for g in score_groups(values)]
             model["items"][key] = {
-                "groups": score_groups(values),
-                "ndcg": evaluate(values, data.relevant[key])["nDCG@10"],
+                "groups": [g[0] if len(g) == 1 else g for g in groups],
+                "ndcg": evaluate(values, pilot.relevant[key])["nDCG@10"],
             }
     changes = {}
-    for doc_lang in ("en", "uz"):
+    for doc_lang in VIEWS:
         cyrl = runs[f"{CYRILLIC}/{doc_lang}"][DENSE]["items"]
         converted = runs[f"{RESTORED}/{doc_lang}"][DENSE]["items"]
         deltas = [converted[key]["ndcg"] - cyrl[key]["ndcg"] for key in cyrl]
@@ -47,6 +53,8 @@ def build():
                 row["ndcg"] = round(row["ndcg"], 6)
     return {
         "docs": pilot.docs,
+        "docIds": list(ids),
+        "letters": LETTERS,
         "sources": source_catalog(pilot),
         "changes": changes,
         "exact": sum(q["uz"] == q[RESTORED] for q in extended.queries.values()),

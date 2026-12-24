@@ -1,13 +1,13 @@
 # Uzbek–English Scholarship Retrieval Benchmark
 
 [![Benchmark](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml)
-[**Try the live explorer**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/) · [Browse sources](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) · [Oʻzbekcha](README.uz.md) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
+[**Search the scholarships**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) · [Explore rankings](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/) · [Browse sources](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) · [Oʻzbekcha](README.uz.md) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
 
 **Can a student ask in Uzbek and find the right scholarship in English?** This pilot compares word BM25, character trigram BM25 and multilingual E5 on the same 96 search intents across 72 scholarship programs. It tests both languages independently as the query language and the document language.
 
 A search for part-time graduate funding at Oxford illustrates the problem. In the Uzbek → English run, E5 ranked Oxford–Pershing Square first and the relevant Clarendon award third. Only the latter summary explicitly supports part-time entry without extra paperwork. [Inspect the ranking](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/en/0) or [compare the same question in Cyrillic](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz-Cyrl/en/0).
 
-**Pilot 2** adds 48 programs and 64 questions, including programs in Central Asia and funding for AI research. Browse [the program directory](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) or download the [bilingual corpus](data/corpus.tsv).
+[**Try your own question**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) in English, Uzbek Latin or Uzbek Cyrillic. The browser searches the [bilingual corpus](data/corpus.tsv) locally using BM25. For an example, try *Оксфордда қисман бандлик асосида магистратура* and switch off Cyrillic conversion to see why matching fails.
 
 **Pilot scope.** These questions, summaries and relevance labels were drafted with AI assistance and await independent bilingual review. Use the [official sources](data/corpus.tsv) for application decisions.
 
@@ -18,6 +18,14 @@ A search for part-time graduate funding at Oxford illustrates the problem. In th
 For Uzbek questions over English documents, E5 scored **0.763 nDCG@10**, compared with **0.357** for trigram BM25. When both sides were Uzbek, trigram BM25 ranked a relevant program first for **89 of 96** questions. E5 did so for **71 of 96**.
 
 **How much harder did search get?** On 30 original questions with unchanged labels, growing the candidate pool from 24 to 72 reduced Uzbek → English E5 nDCG@10 from **0.824 to 0.718**. The [matched comparison](experiments/growth.md) isolates the larger pool from the new question mix.
+
+## What if the directory has both translations?
+
+For the [online study question](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q06/uz/en+uz/0), E5 ranks ETH Zurich first when each program's English summary comes first. Reverse the same two texts and Edinburgh takes the lead. Its scholarship explicitly supports a laptop and internet access.
+
+![Change in the first E5 result after reversing the two languages in every passage](experiments/bilingual/order.svg)
+
+For **16 of 96 Uzbek Latin questions**, reversing the summaries changed E5’s first result. Six of those changes affected whether the first program was relevant. Averaging the scores from both orders gave **0.865 nDCG@10**, compared with **0.826** using only Uzbek summaries. These methods use different amounts of document text. [Compare the methods](experiments/bilingual.md) or [inspect every result](experiments/bilingual/summary.md).
 
 ## What if the student types in Cyrillic?
 
@@ -32,9 +40,11 @@ For Uzbek documents, conversion increased mean nDCG@10 by **0.241** (95% paired 
 
 ## Use the benchmark
 
-- **Explore the errors** in the [interactive demo](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/). Switch retrievers, inspect tied ranks and open either language version of a source summary. The demo displays saved rankings. It also runs offline from `docs/index.html`.
+- **Explore the errors** in the [interactive demo](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/). Switch retrievers, inspect tied ranks and open either language version of a source summary. The explorer uses saved rankings for these 96 intents. The separate search tab computes BM25 on demand. Both run offline from `docs/index.html`.
 - **Evaluate your model** using [BEIR-format export and the score importer](CONTRIBUTING.md#evaluate-your-own-retriever). The same tie-aware metrics apply to every run.
 - **Review the labels** with [offline bilingual review packets](CONTRIBUTING.md#independent-bilingual-review) that hide existing judgments and compare two reviewers’ decisions.
+
+The [downloadable bundles](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases) include an offline explorer, a CSV catalog with official sources and BEIR files. To build them from a clean Git checkout, run `python3 -m benchmark.package reproduced/bundle` with a new output directory. Open `index.html` after extracting the offline explorer.
 
 ## Reproduce the comparison
 
@@ -45,17 +55,18 @@ git clone https://github.com/RahmatullohToirov/uzbek-english-scholarship-retriev
 cd uzbek-english-scholarship-retrieval
 python3 -m benchmark evaluate --replay results/e5.tsv --output reproduced
 python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
+python3 -m benchmark.bilingual --replay experiments/bilingual/e5.tsv --output reproduced/bilingual
 python3 -m benchmark.growth
 python3 -m unittest discover -s tests -v
 ```
 
 Replay computes both BM25 variants from scratch and evaluates the saved E5 cosine scores. It checks the dataset digest, model revision, score ranges and query coverage. Omit `--replay results/e5.tsv` to run just the two lexical systems.
 
-Search the Uzbek summaries with your own question using the local trigram index.
+Search one or both summaries with the local trigram index. For any retriever, `--corpus` accepts a single language, either joined order (`en+uz`, `uz+en`), rank fusion (`rrf`) or the average score across joined orders (`mean`).
 
 ```bash
 python3 -m benchmark search --corpus uz "Shvetsiyada magistratura kontraktini qaysi grant qoplaydi?"
-python3 -m benchmark search --corpus uz --latinize "Оксфордда магистратурага алоҳида аризасиз стипендия олиш мумкинми?"
+python3 -m benchmark search --corpus en+uz --latinize "Оксфордда магистратурага алоҳида аризасиз стипендия олиш мумкинми?"
 ```
 
 ## Run the neural model
@@ -69,10 +80,11 @@ python -m pip install --only-binary=:all: -r requirements-e5.txt
 python -m benchmark.model_files
 python -m benchmark evaluate --e5 --output fresh
 python -m benchmark.scripts --e5 --output fresh/scripts
+python -m benchmark.bilingual --e5 --output fresh/bilingual
 python -m benchmark search --system e5 --corpus en "Yaponiyada tadqiqot uchun elchixona meni tavsiya qilishi mumkinmi?"
 ```
 
-The reference scores were computed with Python 3.11 on Apple silicon. The [original 24-program pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/tag/v0.1.0-pilot.1) is preserved separately. In the [expanded cross-platform check](experiments/README.md), the two runs agreed on the first result for 366 of 384 base searches. Keep fresh outputs separate when comparing environments. To update the reference snapshots together, use the same commands with `--output results` and `--output experiments/scripts`, then run `python -m benchmark.growth > experiments/growth.md` and `python -m benchmark.demo` to rebuild the explorer data.
+The reference scores were computed with Python 3.11 on Apple silicon. The [original 24-program pilot](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/tag/v0.1.0-pilot.1) is preserved separately. In the [expanded cross-platform check](experiments/README.md), the two runs agreed on the first result for 366 of 384 base searches. Keep fresh outputs separate when comparing environments. To update the reference snapshots together, use the same commands with `--output results`, `--output experiments/scripts` and `--output experiments/bilingual`, then run `python -m benchmark.growth > experiments/growth.md` and `python -m benchmark.demo` to rebuild the explorer data.
 
 ## Experimental design
 
@@ -91,7 +103,7 @@ flowchart LR
     S --> A[Macro averages and paired intervals]
 ```
 
-Each language direction has 96 rankings per system. Every system sees just the selected question and document bodies. 72 questions have one relevant program and 24 have two to four. No model was fine-tuned on these questions.
+Each single-language document condition has 96 rankings per system. The [bilingual study](experiments/bilingual.md) also tests joining the texts, rank fusion and averaging scores across orders. Every system sees just the selected question and document bodies. 72 questions have one relevant program and 24 have two to four. No model was fine-tuned on these questions.
 
 - **BM25** uses *k₁* = 1.2 and *b* = 0.75, unique query terms, and positive smoothed inverse document frequencies. Text is NFC-normalized and case-folded. Uzbek apostrophe variants are mapped to a common character. The trigram variant pads each word with boundary markers before splitting it into three-character windows.
 - **E5** follows the [multilingual E5 small model card](https://huggingface.co/intfloat/multilingual-e5-small) with `query: ` and `passage: ` prefixes, mean pooling and unit-length normalization. It scores by cosine similarity using a [fixed ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78). Each sequence runs without padding, with a 512-token limit.

@@ -3,7 +3,8 @@
 import argparse
 from pathlib import Path
 
-from .data import LANGUAGES, load
+from .bilingual import FUSED, VIEWS, combine, passages
+from .data import load
 from .experiment import experiment, load_e5, run_e5, save_e5
 from .metrics import score_groups
 from .orthography import latinize
@@ -12,16 +13,27 @@ from .retrieval import BM25, E5, trigrams, words
 
 
 def search(data, args):
-    docs = {key: row[args.corpus] for key, row in data.docs.items()}
-    if args.system == "e5":
-        model = E5()
-        scores = model.score(args.text, model.index(docs))
-    else:
-        tokenize = words if args.system == "word" else trigrams
-        scores = BM25(docs, tokenize).score(args.text)
-        if not any(scores.values()):
-            print("No lexical matches. Try a different query or use --system e5.")
-            return
+    model = E5() if args.system == "e5" else None
+    tokenize = words if args.system == "word" else trigrams
+    matched = set()
+
+    def score(view):
+        corpus = passages(data.docs, view)
+        if model is not None:
+            return model.score(args.text, model.index(corpus))
+        values = BM25(corpus, tokenize).score(args.text)
+        matched.update(key for key, value in values.items() if value)
+        return values
+
+    scores = combine(args.corpus, score)
+    if model is None and not matched:
+        print("No lexical matches. Try a different query or use --system e5.")
+        return
+    # A zero-overlap document can still receive a rank vote from both lists.
+    if model is None and args.corpus == FUSED:
+        scores = {key: scores[key] for key in matched}
+    view = args.corpus if args.corpus in ("en", "uz", "uz+en") else "en+uz"
+    docs = passages(data.docs, view)
     rank = 1
     for group in score_groups(scores):
         if rank > args.limit or (args.system != "e5" and scores[group[0]] == 0):
@@ -47,7 +59,12 @@ def main():
     run.add_argument("--output", type=Path, help="Write reports to a directory")
     lookup = commands.add_parser("search", help="Search the pilot corpus")
     lookup.add_argument("text", help="A question in Uzbek or English")
-    lookup.add_argument("--corpus", choices=LANGUAGES, default="en")
+    lookup.add_argument(
+        "--corpus",
+        choices=VIEWS,
+        default="en",
+        help="Single language, joined summaries, rank fusion (rrf) or average of joined scores (mean)",
+    )
     lookup.add_argument(
         "--system", choices=("word", "trigram", "e5"), default="trigram"
     )

@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from .bilingual import PASSAGES, bilingual_data
 from .data import LANGUAGES, load
 from .experiment import inputs
 from .metrics import average, evaluate
@@ -19,8 +20,15 @@ def write_lines(path, records):
             out.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+def inputs_for(corpus):
+    # Preserve the digest of the original single-language exports.
+    return script_data(load()) if corpus in LANGUAGES else bilingual_data()
+
+
 def export(folder, query, corpus):
-    data = script_data(load())
+    if query not in QUERY_LANGS or corpus not in PASSAGES:
+        raise ValueError("Unknown query or passage view")
+    data = inputs_for(corpus)
     questions, passages = inputs(data, query, corpus)
     folder.mkdir(parents=True, exist_ok=False)
     write_lines(
@@ -52,14 +60,18 @@ def unique(pairs):
 
 
 def score(folder, path):
-    data = script_data(load())
-    condition = json.loads((folder / "condition.json").read_text(encoding="utf-8"))
+    condition = json.loads(
+        (folder / "condition.json").read_text(encoding="utf-8"),
+        object_pairs_hook=unique,
+    )
     if (
         not isinstance(condition, dict)
-        or condition.get("dataset") != data.digest
         or condition.get("query") not in QUERY_LANGS
-        or condition.get("corpus") not in LANGUAGES
+        or condition.get("corpus") not in PASSAGES
     ):
+        raise ValueError("Invalid or stale condition manifest")
+    data = inputs_for(condition["corpus"])
+    if condition.get("dataset") != data.digest:
         raise ValueError("Invalid or stale condition manifest")
     scores = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
     if not isinstance(scores, dict) or scores.keys() != data.queries.keys():
@@ -89,7 +101,7 @@ def main():
     create = commands.add_parser("export", help="Create a new BEIR-format folder")
     create.add_argument("folder", type=Path)
     create.add_argument("--query", choices=QUERY_LANGS, required=True)
-    create.add_argument("--corpus", choices=LANGUAGES, required=True)
+    create.add_argument("--corpus", choices=PASSAGES, required=True)
     evaluate_run = commands.add_parser("score", help="Score a BEIR results dictionary")
     evaluate_run.add_argument(
         "folder", type=Path, help="Exported folder with condition.json"

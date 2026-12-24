@@ -15,7 +15,9 @@ The [BEIR file layout](https://github.com/beir-cellar/beir/wiki/Load-your-custom
 | Argument | Choices |
 |---|---|
 | `--query` | `en`, `uz` (original Latin), `uz-Cyrl`, `uz-converted` |
-| `--corpus` | `en` or `uz` (Latin) |
+| `--corpus` | `en`, `uz` (Latin), `en+uz` or `uz+en` (joined with one newline) |
+
+The [bilingual experiment](experiments/bilingual.md) uses the same query and program IDs in both orders. To evaluate score averaging or rank fusion, combine the two complete score mappings before passing them to the scorer. Document the two conditions and method alongside the result.
 
 Supply a JSON dictionary mapping each question ID to a mapping of document IDs to scores. Higher scores rank first. Here is a complete runnable example using word set overlap. Replace the scoring expression with your model.
 
@@ -44,7 +46,7 @@ python3 -m benchmark.exchange score reproduced/uz-en reproduced/uz-en/scores.jso
 
 The scorer requires all 96 × 72 finite scores, including zeros. It rejects missing, duplicate or extra keys. This preserves ties and avoids treating omitted candidates as calibrated negatives. The scorer checks the condition manifest against the local dataset. It cannot verify which inputs a third-party model actually used.
 
-For a comparison, report the exact revision, inference settings, query and corpus languages, preprocessing, any training or tuning exposure, and at least one failure case. Keep other-language fields and answers out of model inputs. For a translation-based system, document the translation model and use only the selected query as its input.
+For a comparison, report the exact revision, inference settings, query and corpus languages, preprocessing, any training or tuning exposure, and at least one failure case. Use only the selected query text and passage fields as model inputs. For a translation-based system, document the translation model and use only the selected query as its input.
 
 ## Independent bilingual review
 
@@ -72,7 +74,7 @@ The adjudication queue includes disagreements, uncertain pairs and joint decisio
 
 ## Corrections and checks
 
-For a translation or factual correction, provide the affected IDs, both language versions and the evidence supporting the change. Preserve the baseline revision for historical replays. Regenerate both score matrices together when source text or labels change. See the [reproduction instructions](README.md#run-the-neural-model).
+For a translation or factual correction, provide the affected IDs, both language versions and the evidence supporting the change. Preserve the baseline revision for historical replays. Regenerate all three reference score matrices together when source text or labels change. See the [reproduction instructions](README.md#run-the-neural-model).
 
 ```bash
 python3 -m unittest discover -s tests -v

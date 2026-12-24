@@ -32,6 +32,8 @@ jobs:
         run: |
           python -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
           diff -ru experiments/scripts reproduced/scripts
+          python -m benchmark.bilingual --replay experiments/bilingual/e5.tsv --output reproduced/bilingual
+          diff -ru experiments/bilingual reproduced/bilingual
           python -m benchmark.demo --output reproduced/demo-data.js
           cmp docs/demo-data.js reproduced/demo-data.js
           python -m benchmark.growth > reproduced/growth.md
@@ -57,7 +59,7 @@ jobs:
       - run: ruff check benchmark tests
       - run: ruff format --check benchmark tests
       - run: python -m playwright install chromium --only-shell
-      - name: Exercise rankings, script study and offline review forms
+      - name: Check live search against Python, saved rankings and review forms
         run: python tests/browser_demo.py
 
   inference:
@@ -81,6 +83,9 @@ jobs:
           python -m benchmark.scripts --e5 --output fresh/scripts
           python -m benchmark.scripts --replay fresh/scripts/e5.tsv --output check/scripts
           diff -ru fresh/scripts check/scripts
+          python -m benchmark.bilingual --e5 --output fresh/bilingual
+          python -m benchmark.bilingual --replay fresh/bilingual/e5.tsv --output check/bilingual
+          diff -ru fresh/bilingual check/bilingual
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fresh-inference

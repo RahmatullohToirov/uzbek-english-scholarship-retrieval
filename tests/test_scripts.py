@@ -62,13 +62,18 @@ class ScriptTest(unittest.TestCase):
 
     def test_explorer_contains_every_ranking_and_preserves_ties(self):
         payload = build()
-        self.assertEqual(len(payload["runs"]), 8)
+        self.assertEqual(len(payload["runs"]), 24)
+        self.assertEqual(payload["docIds"], list(payload["docs"]))
         for direction in payload["runs"].values():
             self.assertEqual(set(direction), set(payload["models"]))
             for model in direction.values():
                 self.assertEqual(model["items"].keys(), payload["questions"].keys())
                 for item in model["items"].values():
-                    ids = [doc for group in item["groups"] for doc in group]
+                    ids = [
+                        payload["docIds"][i]
+                        for g in item["groups"]
+                        for i in (g if isinstance(g, list) else [g])
+                    ]
                     self.assertCountEqual(ids, list(payload["docs"]))
         raw = payload["runs"]["uz-Cyrl/en"]["Word BM25"]["items"]
         self.assertTrue(all(len(item["groups"]) == 1 for item in raw.values()))

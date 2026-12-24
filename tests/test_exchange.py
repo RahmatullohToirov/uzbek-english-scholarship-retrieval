@@ -38,6 +38,24 @@ class ExchangeTest(unittest.TestCase):
             self.assertEqual(doc["title"], "")
             self.assertEqual(doc["text"], self.data.docs[doc["_id"]]["en"])
 
+    def test_bilingual_export_and_manifest(self):
+        for view in ("en+uz", "uz+en"):
+            folder = self.folder.parent / view
+            export(folder, "uz-Cyrl", view)
+            for line in (folder / "corpus.jsonl").read_text().splitlines():
+                item = json.loads(line)
+                doc = self.data.docs[item["_id"]]
+                self.assertEqual(
+                    item["text"], "\n".join(doc[x] for x in view.split("+"))
+                )
+                self.assertEqual(item["title"], "")
+            self.file.write_text(json.dumps(self.scores))
+            self.assertEqual(score(folder, self.file)["condition"]["corpus"], view)
+            manifest = folder / "condition.json"
+            manifest.write_text(manifest.read_text().replace(view, "en"))
+            with self.assertRaisesRegex(ValueError, "stale"):
+                score(folder, self.file)
+
     def test_reimport_matches_internal_retriever(self):
         self.file.write_text(json.dumps(self.scores))
         observed = score(self.folder, self.file)

@@ -63,7 +63,92 @@ def check(page, width):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     if len(sys.argv) > 1 and width != 320:
         page.screenshot(path=f"{sys.argv[1]}/sources-{width}.png")
+    interactive(page, width)
+    if width == 1360:
+        parity(page)
     assert not errors, errors
+
+
+def interactive(page, width):
+    page.goto(URL + "#explore/q06/uz/en+uz/0")
+    expect(page.locator("#order-note")).to_contain_text("16 of 96")
+    expect(page.locator(".doc").first).to_contain_text("ETH Zurich")
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    if len(sys.argv) > 1:
+        page.screenshot(path=f"{sys.argv[1]}/joined-{width}.png", full_page=True)
+    page.locator('#ordering [data-value="uz+en"]').click()
+    expect(page.locator(".doc").first).to_contain_text("Edinburgh")
+    page.locator("#next-change").click()
+    expect(page.locator("#question")).to_have_value("q16")
+    page.locator('#ordering [data-value="rrf"]').click()
+    expect(page.locator("#order-note")).to_contain_text("rank fusion")
+    page.locator('#ordering [data-value="mean"]').click()
+    expect(page.locator("#order-note")).to_contain_text("averaging")
+    page.locator("#study-link").click()
+    expect(page.locator("#evidence")).to_contain_text("averaged")
+    expect(page.locator(".bar")).to_have_count(9)
+    page.locator("#search-link").click()
+    expect(page.locator("#live-query")).to_be_visible()
+    address = page.url
+    page.locator("#examples button").first.click()
+    expect(page.locator(".hit").first).to_contain_text("Edinburgh")
+    expect(page.locator(".hit mark").first).to_be_visible()
+    if len(sys.argv) > 1:
+        page.screenshot(path=f"{sys.argv[1]}/search-{width}.png")
+    page.locator("#more-results").click()
+    assert page.locator(".hit").count() >= 10
+    page.locator("#examples button").last.click()
+    expect(page.locator("#converted")).to_contain_text("Oksfordda")
+    expect(page.locator(".hit").first).to_contain_text("Clarendon")
+    page.locator(".hit button").first.click()
+    expect(page.locator("#status")).to_have_text("United Kingdom")
+    page.keyboard.press("Escape")
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.locator("#convert").uncheck()
+    expect(page.locator("#result-count")).to_have_text("No matching text")
+    page.locator('#live-view [data-value="uz"]').click()
+    page.locator('#live-method [data-value="word"]').click()
+    page.locator("#live-query").fill("Oksfordda")
+    expect(page.locator(".hit").first).to_be_visible()
+    page.locator("#live-query").fill("zzzzzzzz")
+    expect(page.locator(".hit")).to_have_count(0)
+    assert address == page.url
+    page.locator("#clear-query").click()
+    expect(page.locator("#live-query")).to_have_value("")
+
+
+def parity(page):
+    mismatches = page.evaluate("""
+      () => {
+        const problems = [];
+        for (const [id, item] of Object.entries(questions)) {
+          if (toLatin(item["uz-Cyrl"]) !== item["uz-converted"]) problems.push(id);
+        }
+        for (const view of ["en", "uz", "en+uz", "uz+en"]) {
+          for (const [name, method] of [["Word BM25","word"], ["Trigram BM25","trigram"]]) {
+            const score = buildIndex(docs, view, method);
+            for (const q of Object.keys(variants)) {
+              for (const [id, item] of Object.entries(questions)) {
+                const ordered = score(item[q]);
+                const groups = [];
+                for (const {rank, key} of ordered) {
+                  if (!groups[rank]) groups[rank] = [];
+                  groups[rank].push(key);
+                }
+                const expected = decode(runs[q + "/" + view][name].items[id]);
+                const actual = groups.filter(Boolean);
+                if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+                  problems.push([view, name, q, id]);
+                }
+              }
+            }
+          }
+        }
+        return problems;
+      }
+    """)
+    assert not mismatches, (len(mismatches), mismatches[:5])
+    print("Browser matches Python on all BM25 rankings, ties and Cyrillic conversions")
 
 
 def review(page, folder):

@@ -4,6 +4,7 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from functools import lru_cache
 
 # Uzbek Latin uses both modifier letters (Oʻ, Gʻ, maʼno) and typographic variants.
 APOSTROPHES = str.maketrans({char: "'" for char in "‘’ʻʼ`´＇"})
@@ -62,6 +63,10 @@ class E5:
         from .model_files import model_files
 
         tokenizer, weights = model_files()
+        # Reuse the same question vector across passage views within one run.
+        self.query_vector = lru_cache(maxsize=512)(
+            lambda text: self.encode("query: " + text)
+        )
         self.np = np
         self.tokenizer = Tokenizer.from_file(str(tokenizer))
         self.tokenizer.no_padding()
@@ -88,5 +93,5 @@ class E5:
         return {key: self.encode("passage: " + text) for key, text in passages.items()}
 
     def score(self, text, index):
-        query = self.encode("query: " + text)
+        query = self.query_vector(text)
         return {key: float(vector @ query) for key, vector in index.items()}

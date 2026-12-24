@@ -1,6 +1,7 @@
 # Experiments · Pilot 2
 
 - [Retrieval results](../results/summary.md) compare word BM25, trigram BM25 and E5 on 96 intent IDs.
+- [Bilingual indexing](bilingual.md) compares joined summaries, first-result changes, rank fusion and score averaging.
 - [Script study](orthography.md) compares Latin, Cyrillic and automatic conversion.
 - [Corpus growth](growth.md) measures the impact of adding programs while holding the questions fixed.
 - [Pilot 1 archive](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/tree/v0.1.0-pilot.1/experiments) preserves the 24-program results and their original scores.

@@ -7,6 +7,7 @@
   <meta name="description" content="Explore how changing the query language and Uzbek script affects scholarship search using official program summaries.">
   <link rel="stylesheet" href="style.css">
   <script defer src="demo-data.js"></script>
+  <script defer src="search.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -20,7 +21,8 @@
       <strong>Scholarship retrieval</strong>
     </a>
     <nav aria-label="Experiment views">
-      <a id="explore-link" href="#explore">Query explorer</a>
+      <a id="explore-link" href="#explore">Explorer</a>
+      <a id="search-link" href="#search">Try search</a>
       <a id="study-link" href="#study">Script study</a>
       <a id="sources-link" href="#sources">Sources</a>
     </nav>
@@ -53,11 +55,27 @@
         </div>
       </div>
       <div>
-        <span class="label" id="corpus-label">Document language</span>
+        <span class="label" id="corpus-label">Summaries</span>
         <div class="segmented" role="group" aria-labelledby="corpus-label" id="corpus">
           <button data-value="en">English</button>
           <button data-value="uz">Uzbek Latin</button>
+          <button data-value="both">Both</button>
         </div>
+      </div>
+    </div>
+    <div id="bilingual-options" hidden>
+      <div>
+        <span class="label" id="ordering-label">How to combine summaries</span>
+        <div class="segmented" role="group" aria-labelledby="ordering-label" id="ordering">
+          <button data-value="en+uz">English first</button>
+          <button data-value="uz+en">Uzbek first</button>
+          <button data-value="rrf">Rank fusion</button>
+          <button data-value="mean">Average</button>
+        </div>
+      </div>
+      <div class="order-info">
+        <span id="order-note"></span>
+        <button type="button" id="next-change">Next changed result →</button>
       </div>
     </div>
     <section id="explore" class="grid">
@@ -72,6 +90,7 @@
         <details class="explanation">
           <summary>How should I read the scores?</summary>
           <p>nDCG@10 measures how near the top the relevant programs appear. A perfect ranking scores 1. Equal scores share a rank range. Metrics average over all orders within each tie.</p>
+          <p>Joining both summaries gives the retriever one longer text per program. Average scores each program in both orders and takes the arithmetic mean. Rank fusion adds votes from the separate English and Uzbek rankings, averaging over ties. <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/experiments/bilingual.md">Read the protocol ↗</a></p>
           <p>Word BM25 searches for shared words. Trigram BM25 matches three-character sequences. E5 small int8 ranks by the similarity of multilingual embeddings. Only the summary text is indexed.</p>
         </details>
       </div>
@@ -85,6 +104,54 @@
         <div id="list"></div>
         <button id="more" aria-expanded="false" aria-controls="list"></button>
       </article>
+    </section>
+    <section id="search" hidden>
+      <div class="search-box card">
+        <label for="live-query">Your question</label>
+        <div class="search-field">
+          <input id="live-query" type="search" maxlength="500" autocomplete="off" spellcheck="false" placeholder="Type in Uzbek or English" aria-controls="live-results">
+          <button id="clear-query" type="button">Clear</button>
+        </div>
+        <div id="examples">
+          <span>Try an example</span>
+          <button lang="en">Online study</button>
+          <button lang="uz">Magistratura</button>
+          <button lang="uz-Cyrl">Оксфорд</button>
+        </div>
+      </div>
+      <div class="controls search-settings">
+        <div>
+          <span class="label" id="live-view-label">Summaries</span>
+          <div class="segmented" role="group" aria-labelledby="live-view-label" id="live-view">
+            <button data-value="en+uz" aria-pressed="true">Both</button>
+            <button data-value="uz" aria-pressed="false">Uzbek Latin</button>
+            <button data-value="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <div>
+          <span class="label" id="live-method-label">BM25 matching</span>
+          <div class="segmented" role="group" aria-labelledby="live-method-label" id="live-method">
+            <button data-value="trigram" aria-pressed="true">Trigrams</button>
+            <button data-value="word" aria-pressed="false">Whole words</button>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" id="convert" checked> Convert Cyrillic to Latin</label>
+      </div>
+      <p id="converted" lang="uz" hidden></p>
+      <div class="line"><h3 id="result-count" aria-live="polite"></h3><span>Sorted by BM25 score</span></div>
+      <div class="live-grid">
+        <div>
+          <div id="live-results"></div>
+          <button id="more-results" hidden>Show more matches ↓</button>
+        </div>
+        <aside class="card guidance">
+          <div class="kicker">Reading a match</div>
+          <p>Highlighted words share a <mark>three-character sequence</mark> or a whole word with your question. Common endings can produce weak matches.</p>
+          <p>Scores measure text overlap within this search. They do not indicate eligibility. Check each provider’s current rules.</p>
+          <p>Only the summaries are indexed. For exact program names, try <a href="#sources">Sources</a>.</p>
+          <a href="#explore/q06/uz/en+uz/0">Compare with E5 on a saved question →</a>
+        </aside>
+      </div>
     </section>
     <section id="study" hidden>
       <div class="grid">
@@ -100,7 +167,7 @@
           <p id="evidence"></p>
           <p id="ties"></p>
           <p>The rule-based converter reconstructs <span id="exact"></span> of the <span id="total"></span> original strings. For example, it maps <b lang="uz-Cyrl">Швеция</b> to <b>Shvesiya</b>, while the pilot uses <b>Shvetsiya</b>.</p>
-          <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/experiments/scripts/summary.md">Paired differences and intervals ↗</a>
+          <a id="study-details" href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/experiments/scripts/summary.md">Paired differences and intervals ↗</a>
         </article>
       </div>
     </section>
@@ -122,7 +189,7 @@
     </section>
   </main>
   <footer class="wrap">
-    <p>Saved rankings · <span id="counts"></span><br>AI-authored pilot awaiting independent bilingual review. Verify funding details with the provider.</p>
+    <p>Research pilot · <span id="counts"></span><br>AI-authored pilot awaiting independent bilingual review. Verify funding details with the provider.</p>
     <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/main/data/README.md">Dataset &amp; methods ↗</a>
   </footer>
   <dialog aria-labelledby="doc-title">
