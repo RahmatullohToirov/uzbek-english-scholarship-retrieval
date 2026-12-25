@@ -3,9 +3,11 @@
 [![Benchmark](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml)
 [**Search the scholarships**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) · [Explore rankings](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/) · [Browse sources](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) · [Oʻzbekcha](README.uz.md) · [Downloads](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/latest) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
 
-**Can a student ask in Uzbek and find the right scholarship in English?** This pilot compares word BM25, character trigram BM25 and multilingual E5 on the same 96 search intents across 72 scholarship programs. It tests both languages independently as the query language and the document language.
+**Can a student ask in Uzbek and find the right scholarship in English?** Across 96 search intents and 72 programs, the best method depended on the language of the documents. For Uzbek questions over English summaries, multilingual E5 scored **0.763** against **0.357** for character trigram BM25 on nDCG@10. When the summaries were also in Uzbek, trigram BM25 put a relevant program first more often. [Compare the four language directions](#results).
 
 A search for part-time graduate funding at Oxford illustrates the problem. In the Uzbek → English run, E5 ranked Oxford–Pershing Square first and the relevant Clarendon award third. Only the latter summary explicitly supports part-time entry without extra paperwork. [Inspect the ranking](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/en/0) or [compare the same question in Cyrillic](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz-Cyrl/en/0).
+
+[![The Oxford example with the relevant Clarendon award in third place. The English translation appears below the Uzbek question.](docs/preview.png)](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/en/0)
 
 [**Try your own question**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) in English, Uzbek Latin or Uzbek Cyrillic. The browser searches the [bilingual corpus](data/corpus.tsv) locally using BM25. For an example, try *Оксфордда қисман бандлик асосида магистратура* and switch off Cyrillic conversion to see why matching fails.
 
@@ -21,7 +23,9 @@ With Uzbek questions and English summaries, E5 ranked both intended programs abo
 
 ![Grouped bar chart showing mean nDCG at 10 for three systems in four language directions](results/ndcg.svg)
 
-For Uzbek questions over English documents, E5 scored **0.763 nDCG@10**, compared with **0.357** for trigram BM25. When both sides were Uzbek, trigram BM25 ranked a relevant program first for **89 of 96** questions. E5 did so for **71 of 96**.
+The chart compares word BM25, character trigram BM25 and multilingual E5. **nDCG@10** gives more credit when relevant programs appear near the top of the first ten results. A score of 1 means those results are in an ideal order under the pilot judgments.
+
+For a student who reads only the first result, the top rank matters most. With Uzbek questions and Uzbek summaries, trigram BM25 ranked a relevant program first for **89 of 96** questions. E5 did so for **71 of 96**.
 
 **How much harder did search get?** On 30 original questions with unchanged labels, growing the candidate pool from 24 to 72 reduced Uzbek → English E5 nDCG@10 from **0.824 to 0.718**. The [matched comparison](experiments/growth.md) isolates the larger pool from the new question mix.
 

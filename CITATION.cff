@@ -8,7 +8,13 @@ authors:
   - family-names: Toirov
     given-names: Rahmatulloh
 repository-code: "https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval"
+url: "https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/"
 license: MIT
+abstract: >-
+  A cross-language retrieval benchmark for 72 scholarship programs. The
+  study compares BM25 and multilingual E5 over 96 matched search intents.
+  Separate experiments examine script conversion, bilingual document
+  indexing and changes to eligibility requirements.
 keywords:
   - information retrieval
   - multilingual NLP

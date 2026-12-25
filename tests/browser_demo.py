@@ -19,6 +19,7 @@ def check(page, width):
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.set_viewport_size({"width": width, "height": 980})
     page.goto(URL)
+    assert "Uzbek–English Scholarship Retrieval Benchmark" in page.title()
     expect(page.locator("#query")).to_contain_text("Oksfordda")
     expect(page.locator(".doc").first).to_contain_text("Pershing Square")
     if len(sys.argv) > 1:
