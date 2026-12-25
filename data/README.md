@@ -31,7 +31,7 @@ There are **126 positive pairs** among 6,912 possible intent–program pairs. Ea
 - **q25–q32 and q81–q96** are broader questions. Nineteen have two positives, four have three, and one has four.
 - All 32 original questions and all 24 original document bodies are preserved. Two relevance sets expanded. **q25** now includes Pershing Square and Weidenfeld-Hoffmann alongside Clarendon and Rhodes for Oxford graduate fees. The undergraduate Reach award remains excluded. **q28** adds KAUST because the fellowship explicitly mentions visa costs.
 
-The 96 information needs have 288 authored strings across English, Uzbek Latin and Uzbek Cyrillic. The [script experiment](../experiments/orthography.md) also creates a deterministic Latin conversion of each Cyrillic query. These are repeated measurements of the same needs. The benchmark has no separate training or hidden test set.
+Each of the 96 search intents has three versions, one in English, one in Uzbek Latin and one in Uzbek Cyrillic, for a total of 288 queries. The [script experiment](../experiments/orthography.md) also creates a deterministic Latin conversion of each Cyrillic query. These are repeated measurements of the same needs. The benchmark has no separate training or hidden test set.
 
 ## Corrections
 

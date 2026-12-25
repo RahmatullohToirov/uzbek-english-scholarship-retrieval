@@ -1,7 +1,7 @@
 # Uzbek–English Scholarship Retrieval Benchmark
 
 [![Benchmark](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/actions/workflows/benchmark.yml)
-[**Search the scholarships**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) · [Explore rankings](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/) · [Browse sources](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) · [Oʻzbekcha](README.uz.md) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
+[**Search the scholarships**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) · [Explore rankings](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/) · [Browse sources](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#sources) · [Oʻzbekcha](README.uz.md) · [Downloads](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/latest) · [Dataset card](data/README.md) · [Full results](results/summary.md) · [Per-query scores](results/per-query.tsv)
 
 **Can a student ask in Uzbek and find the right scholarship in English?** This pilot compares word BM25, character trigram BM25 and multilingual E5 on the same 96 search intents across 72 scholarship programs. It tests both languages independently as the query language and the document language.
 
@@ -50,7 +50,7 @@ For Uzbek documents, conversion increased mean nDCG@10 by **0.241** (95% paired 
 - **Evaluate your model** using [BEIR-format export and the score importer](CONTRIBUTING.md#evaluate-your-own-retriever). The same tie-aware metrics apply to every run.
 - **Review the labels** with [offline bilingual review packets](CONTRIBUTING.md#independent-bilingual-review) that hide existing judgments and compare two reviewers’ decisions.
 
-The [downloadable bundles](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases) include an offline explorer, a CSV catalog with official sources and BEIR files. To build them from a clean Git checkout, run `python3 -m benchmark.package reproduced/bundle` with a new output directory. Open `index.html` after extracting the offline explorer.
+The [latest downloads](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/latest) include an offline explorer, a CSV catalog with official sources and BEIR files. To build them from a clean Git checkout, run `python3 -m benchmark.package reproduced/bundle` with a new output directory. Open `index.html` after extracting the offline explorer.
 
 ## Reproduce the comparison
 

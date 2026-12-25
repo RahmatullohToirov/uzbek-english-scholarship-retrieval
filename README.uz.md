@@ -1,6 +1,6 @@
 # Stipendiyalarni oʻzbek va ingliz tillarida qidirish
 
-[Stipendiya qidirish](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) · [Interaktiv tajriba](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/uz/0) · [English](README.md) · [Maʼlumotlar](data/README.md) · [Natijalar](results/summary.md)
+[Stipendiya qidirish](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) · [Interaktiv tajriba](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/uz/0) · [English](README.md) · [Soʻnggi nashrni yuklab olish](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/releases/latest) · [Maʼlumotlar](data/README.md) · [Natijalar](results/summary.md)
 
 [Yangi sinovda](experiments/contrasts.md) 20 juft savol bor. Har bir juftlikda bitta talab oʻzgaradi. Oʻzbekcha savollar va inglizcha tavsiflar bilan E5 modeli 20 juftlikdan 17 tasida har ikki savol uchun kerakli dasturni muqobilidan yuqoriga qoʻydi. 14 juftlikda esa ikkala javob ham 72 ta dastur orasida birinchi oʻrinni oldi. [40 ta savolni koʻrish](experiments/contrasts/questions.tsv).
 
