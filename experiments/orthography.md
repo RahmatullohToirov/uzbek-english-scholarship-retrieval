@@ -6,7 +6,7 @@ A student might type **Оксфордда** while a scholarship summary contains
 
 ## Protocol
 
-1. Pair the 96 original Uzbek questions with [Cyrillic renderings](../data/uz-cyrl.tsv). These AI-authored variants await independent review.
+1. Pair the 96 original Uzbek questions with [Cyrillic renderings](../data/uz-cyrl.tsv). The Cyrillic variants await independent review.
 2. Convert each Cyrillic string to Latin with a [deterministic converter](../benchmark/orthography.py). The converter receives only that string. It cannot inspect the original wording, candidate documents or labels.
 3. Rank the same 72 programs for each input over English and Latin-script Uzbek summaries. All conditions share judgment IDs, retrieval settings and models.
 4. Compare nDCG@10 within each intent. Report mean differences using unrounded scores with 95% percentile bootstrap intervals over intent IDs (5,000 draws with replacement, seed 42).

@@ -21,7 +21,7 @@ Pilot 2 adds 48 programs to the original 24. Selection prioritized Central Asian
 
 Examples include the [WIUT foundation award](https://www.wiut.uz/scholarship), [OSCE Academy in Bishkek](https://osce-academy.net/admission-2/apply-to-ma-in-economic-governance-and-development/), [MBZUAI graduate funding](https://mbzuai.ac.ae/admissions/fees-funding-and-scholarships) and [AIMS AI for Science](https://ai.aims.ac.za/faq). The [EMAI record](https://www.upf.edu/web/emai/scholarships-fees/) specifies the 2027–29 cohort because its tuition waiver differs from the regular scholarship.
 
-An AI assistant prepared short bilingual paraphrases, synthetic questions, Cyrillic renderings and preliminary relevance judgments. No student logs or private applications were used. Independent bilingual review is outstanding. The [review toolkit](../CONTRIBUTING.md#independent-bilingual-review) hides model rankings and suggested answers from reviewers.
+The dataset pairs short bilingual summaries with synthetic questions, Uzbek Cyrillic variants and provisional relevance judgments. It contains no student search logs or private applications. Independent bilingual review is pending. The [review toolkit](../CONTRIBUTING.md#independent-bilingual-review) hides model rankings and suggested answers from reviewers.
 
 ## Judgment rules
 

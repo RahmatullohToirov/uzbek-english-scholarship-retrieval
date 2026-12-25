@@ -9,7 +9,7 @@ A search for part-time graduate funding at Oxford illustrates the problem. In th
 
 [**Try your own question**](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#search) in English, Uzbek Latin or Uzbek Cyrillic. The browser searches the [bilingual corpus](data/corpus.tsv) locally using BM25. For an example, try *Оксфордда қисман бандлик асосида магистратура* and switch off Cyrillic conversion to see why matching fails.
 
-**Pilot scope.** These questions, summaries and relevance labels were drafted with AI assistance and await independent bilingual review. Use the [official sources](data/corpus.tsv) for application decisions.
+**Pilot scope.** The questions, summaries and relevance labels still need independent bilingual review. Use the [official sources](data/corpus.tsv) for application decisions.
 
 ## Can a search follow one changed requirement?
 

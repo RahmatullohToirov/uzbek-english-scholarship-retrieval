@@ -41,6 +41,6 @@ E5 modelini oʻrnatish va yangi savol bilan sinash tartibi [asosiy qoʻllanmada]
 
 ## Maʼlumotlar va cheklovlar
 
-Har bir [tavsif](data/corpus.tsv) uchun rasmiy manba berilgan. [Savollar jadvalida](data/intents.tsv) mos dasturlar va tanlash sabablari koʻrsatilgan. Matnlar, savollar va moslik belgilari sunʼiy intellekt yordamida tayyorlangan. Ular ikki tilni biladigan mustaqil mutaxassislar tomonidan hali tekshirilmagan.
+Har bir [tavsif](data/corpus.tsv) uchun rasmiy manba berilgan. [Savollar jadvalida](data/intents.tsv) mos dasturlar va tanlash sabablari koʻrsatilgan. Ikki tilni biladigan mustaqil mutaxassislar tavsiflar, savollar va moslik belgilarini hali tekshirmagan.
 
 Oʻzbekcha savollar lotin va kirill yozuvida, dastur tavsiflari esa faqat lotin yozuvida berilgan. Dastur shartlari oʻzgarishi mumkin. Ariza topshirishdan oldin maʼlumotni rasmiy manbadan tekshiring.

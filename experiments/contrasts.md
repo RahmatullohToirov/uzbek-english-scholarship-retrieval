@@ -18,7 +18,7 @@ Every query scores all 72 summaries in each language. Only the question and summ
 
 For Uzbek queries over English summaries, E5 reversed the two candidates correctly in 17 pairs and put both first overall in 14. For `c03b`, Cambridge Trust beat Gates Cambridge, but the Abay scholarship scored higher than either. Trigram BM25 passed four pair comparisons and no full-directory pairs. Word BM25 tied the two candidates on at least one question in 18 pairs.
 
-This is an exploratory, AI-assisted stress test. The authors selected contrasts with access to the summaries. Shared words, translations and near-paraphrases can make same-language matching easier. The 20 pairs share one directory. They do not represent a random sample of student searches. Independent bilingual review remains outstanding. Keep results separate from the 96 pilot intents and their tie-aware retrieval metrics.
+This exploratory test uses contrasts chosen after reading the summaries. Shared words, translations and near-paraphrases can make same-language matching easier. The 20 pairs share one directory. They do not represent a random sample of student searches. Independent bilingual review remains outstanding. Keep results separate from the 96 pilot intents and their tie-aware retrieval metrics.
 
 ## Reproduce
 
