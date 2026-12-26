@@ -13,6 +13,8 @@ A search for part-time graduate funding at Oxford illustrates the problem. In th
 
 **Pilot scope.** The questions, summaries and relevance labels still need independent bilingual review. Use the [official sources](data/corpus.tsv) for application decisions.
 
+[Search in three writing forms with Scholarship Atlas](https://huggingface.co/spaces/RahmatullohToirov/scholarship-atlas) or [load the evaluation data](https://huggingface.co/datasets/RahmatullohToirov/uzbek-english-scholarship-retrieval). The [Uzbek Apostrophe Restorer](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer) extends the spelling experiment to missing marks. Its separate Belebele study uses a different set of questions and passages.
+
 ## Can a search follow one changed requirement?
 
 [Compare 20 bilingual pairs](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) below the script chart. In each pair, the wording stays fixed except for one requirement, such as part-time study versus a second degree. Each question should favor a different scholarship.
