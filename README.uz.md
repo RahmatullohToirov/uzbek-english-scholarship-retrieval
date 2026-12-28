@@ -24,6 +24,8 @@ Oʻzbekcha tavsiflar lotin yozuvida qoldi. Bir xil savollar kirill yozuvida beri
 
 [Natijalarni solishtirish](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#study/q02/uz/uz/0) · [Tajriba tafsilotlari](experiments/orthography.md) · [Barcha natijalar](experiments/scripts/summary.md)
 
+**Ballar teng boʻlsa, tartib muhimmi?** Oʻzbekcha savollar va inglizcha tavsiflar uchun soʻzga asoslangan BM25 usulida teng ball olgan hujjatlarni identifikator boʻyicha oʻsish tartibida joylashtirsak, nDCG@10 qiymati **0,109**, kamayish tartibida esa **0,135** boʻldi. Barcha mumkin boʻlgan tartiblar boʻyicha oʻrtacha qiymat **0,126**. [Tajriba natijalari](experiments/ties.md).
+
 ## Ishga tushirish
 
 Loyiha papkasida Python 3.11 yordamida quyidagi buyruqlarni bajaring. Saqlangan natijalarni tekshirish uchun modelni yuklab olish shart emas.
@@ -31,6 +33,7 @@ Loyiha papkasida Python 3.11 yordamida quyidagi buyruqlarni bajaring. Saqlangan 
 ```bash
 python3 -m benchmark search --corpus uz "Shvetsiyada magistratura kontraktini qaysi grant qoplaydi?"
 python3 -m benchmark evaluate --replay results/e5.tsv
+python3 -m benchmark.ties
 python3 -m benchmark.bilingual --replay experiments/bilingual/e5.tsv
 python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv
 python3 -m benchmark search --corpus en+uz --latinize "Оксфордда магистратурага қандай грантлар бор?"

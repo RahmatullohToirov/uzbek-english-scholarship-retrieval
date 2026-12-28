@@ -31,6 +31,8 @@ For a student who reads only the first result, the top rank matters most. With U
 
 **How much harder did search get?** On 30 original questions with unchanged labels, growing the candidate pool from 24 to 72 reduced Uzbek → English E5 nDCG@10 from **0.824 to 0.718**. The [matched comparison](experiments/growth.md) isolates the larger pool from the new question mix.
 
+**Can document IDs change the score?** For Uzbek questions over English summaries, word BM25 scored **0.109** nDCG@10 with ascending IDs and **0.135** with descending IDs as the tiebreaker. Averaging across all tie orders gives **0.126**. [See the tie analysis](experiments/ties.md) and [compare two TorchMetrics revisions](experiments/torchmetrics.md).
+
 ## What if the directory has both translations?
 
 For the [online study question](https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q06/uz/en+uz/0), E5 ranks ETH Zurich first when each program's English summary comes first. Reverse the same two texts and Edinburgh takes the lead. Its scholarship explicitly supports a laptop and internet access.
@@ -69,6 +71,7 @@ python3 -m benchmark evaluate --replay results/e5.tsv --output reproduced
 python3 -m benchmark.scripts --replay experiments/scripts/e5.tsv --output reproduced/scripts
 python3 -m benchmark.bilingual --replay experiments/bilingual/e5.tsv --output reproduced/bilingual
 python3 -m benchmark.stability
+python3 -m benchmark.ties
 python3 -m benchmark.contrasts
 python3 -m benchmark.growth
 python3 -m unittest discover -s tests -v

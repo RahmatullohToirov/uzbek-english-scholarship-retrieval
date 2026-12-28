@@ -1,6 +1,7 @@
 # Experiments · Pilot 2
 
 - [Retrieval results](../results/summary.md) compare word BM25, trigram BM25 and E5 on 96 intent IDs.
+- [Score ties](ties.md) measures how document order affects the metrics and [compares TorchMetrics revisions](torchmetrics.md) against all 1,152 rankings.
 - [Bilingual indexing](bilingual.md) compares joined summaries, first-result changes, rank fusion and score averaging.
 - [Order sensitivity across machines](stability.md) identifies which E5 reversals recur on both CPUs.
 - [Script study](orthography.md) compares Latin, Cyrillic and automatic conversion.

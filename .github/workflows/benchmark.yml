@@ -38,6 +38,8 @@ jobs:
           cmp docs/demo-data.js reproduced/demo-data.js
           python -m benchmark.growth > reproduced/growth.md
           cmp experiments/growth.md reproduced/growth.md
+          python -m benchmark.ties > reproduced/ties.md
+          cmp experiments/ties.md reproduced/ties.md
           python -m benchmark.stability > reproduced/stability.md
           cmp experiments/stability.md reproduced/stability.md
           python -m benchmark.contrasts
